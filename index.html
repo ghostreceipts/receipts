@@ -500,21 +500,10 @@
 
       <!-- 3. COMPANY FOLDERS DIRECTORY -->
       <section id="directorySection" class="max-w-[1180px] mx-auto px-4 sm:px-6 pt-5 sm:pt-[36px] pb-14 sm:pb-[72px]">
-        <!-- Opt-In Sample Mode Banner (Never Mixed with Live Data) -->
-        <div id="sampleModeBanner" class="hidden mb-5 rounded-[18px] bg-amber-50 border border-amber-200/90 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-          <p class="text-[13px] font-medium text-amber-950">
-            <strong class="font-bold">Sample Preview Mode:</strong> Showing illustrative demo data only — never mixed with live reports.
-          </p>
-          <button id="exitSampleBtn" type="button" class="self-start sm:self-auto px-3.5 py-1.5 rounded-full bg-amber-900 text-white text-[12px] font-semibold hover:bg-amber-950 transition whitespace-nowrap">
-            Return to Live Feed
-          </button>
-        </div>
-
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3.5 sm:gap-4 mb-5 sm:mb-6">
           <div class="flex flex-wrap items-baseline sm:items-center gap-x-3 gap-y-1.5">
             <h2 class="font-serif text-[30px] sm:text-[36px] leading-none tracking-[-0.02em] text-[#111113]">Company Scorecards</h2>
             <span id="directorySummaryBadge" class="text-[13px] sm:text-[13.5px] font-medium text-[#71717A] tabular-nums">Loading live reports...</span>
-            <span id="dataModeBadge" class="hidden inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200/80 text-[11px] font-semibold text-amber-800">Sample Preview</span>
           </div>
 
           <div class="sort-pill inline-flex items-center gap-2 h-[40px] sm:h-[44px] px-3.5 sm:px-4 rounded-[12px] sm:rounded-[14px] bg-white border border-black/[0.09] self-start sm:self-auto">
@@ -538,7 +527,7 @@
         <!-- 3-Column Grid -->
         <div id="folderGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-[26px]" aria-live="polite"></div>
 
-        <!-- Explicit Live Fetch Error State -->
+        <!-- Explicit Live Fetch Error State (No Fake Backup Companies) -->
         <div id="errorState" class="hidden bg-white border border-rose-200/80 rounded-[24px] sm:rounded-[26px] p-7 sm:p-11 text-center shadow-sm max-w-2xl mx-auto">
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-[11.5px] font-bold text-rose-700 mb-4">
             Live Feed Unavailable
@@ -547,11 +536,10 @@
             Couldn't load live company scorecards.
           </h3>
           <p id="errorStateMsg" class="text-[14px] text-[#52525B] max-w-md mx-auto mb-6">
-            The live Google Sheet didn't respond. Retry below, or opt in to preview clearly labeled sample data.
+            The live Google Sheet didn't respond. We don't show fake placeholder companies — please retry below.
           </p>
           <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5">
             <button id="retryLoadBtn" type="button" class="btn-graphite px-6 py-3 rounded-full text-sm font-semibold w-full sm:w-auto">Retry Live Feed</button>
-            <button id="previewSampleBtn" type="button" class="px-5 py-3 rounded-full bg-[#F7F6F2] hover:bg-[#EAE8E1] border border-black/[0.09] text-sm font-semibold text-[#111113] transition w-full sm:w-auto">Preview Sample Data</button>
           </div>
         </div>
 
@@ -797,26 +785,28 @@
           <button id="modalEditStep1Btn" type="button" class="text-xs font-bold text-[#52525B] hover:text-[#111113] underline shrink-0">Edit</button>
         </div>
 
-        <p id="step2AutoHint" class="hidden text-[12px] font-medium text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] rounded-xl px-3 py-2">
-          Auto-filled payout &amp; environment for ghosting — tap any pill below if you want to adjust.
+        <p id="step2GhostedNote" class="hidden text-[12px] font-medium text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] rounded-xl px-3 py-2">
+          Payout &amp; delay questions don't apply to ghosting reports and are recorded as N/A (Ghosted) — never counted as On Time.
         </p>
 
         <div>
           <p class="text-xs font-bold uppercase tracking-[0.08em] text-[#52525B] mb-2">3. Promised Monthly Pay / Stipend</p>
           <div id="modalPayPills" class="flex flex-wrap gap-1.5"></div>
         </div>
-        <div>
+        <div id="modalPaidGroup">
           <p class="text-xs font-bold uppercase tracking-[0.08em] text-[#52525B] mb-2">4. Actually Paid</p>
           <div id="modalPaidPills" class="flex flex-wrap gap-1.5"></div>
         </div>
-        <div>
+        <div id="modalDelayGroup">
           <p class="text-xs font-bold uppercase tracking-[0.08em] text-[#52525B] mb-2">5. Payout Timing / Delay</p>
           <div id="modalDelayPills" class="flex flex-wrap gap-1.5"></div>
         </div>
         <div>
-          <p class="text-xs font-bold uppercase tracking-[0.08em] text-[#52525B] mb-2">6. Work Environment</p>
+          <p id="modalEnvLabel" class="text-xs font-bold uppercase tracking-[0.08em] text-[#52525B] mb-2">6. Work Environment</p>
           <div id="modalEnvPills" class="flex flex-wrap gap-1.5"></div>
         </div>
+
+        <div id="modalSubmitError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-[12.5px] font-semibold text-rose-700" role="alert"></div>
 
         <div class="pt-3 flex items-center justify-between gap-3 border-t border-black/[0.06]">
           <button id="modalBackStep1Btn" type="button" class="px-4 py-2.5 rounded-full text-[13px] font-semibold text-[#52525B] hover:text-[#111113] hover:bg-[#F7F6F2] transition">← Back</button>
@@ -880,7 +870,6 @@
       const CONFIG = Object.freeze({
         SHEET_CSV_URL: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRoh7wHG2ghfVnCDdSNnXMT3eLsw4_xqehAJX9oC9JlbeE0ycn9K3d4JRdX60QxrBbhB_mV7vwuYkld/pub?gid=1001&single=true&output=csv',
         APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwrOQXeB3aiJpkdcIjbSL_MxYYFB-1zLm9FYZ_jH_uL3fZWYOQnDkjPf-kKfNggUYPvtg/exec',
-        LOCAL_STORAGE_KEY: 'receipts_local_votes_v3',
         RATE_LIMIT_KEY: 'receipts_rate_log_v1',
         POW_PREFIX: '000',
         MIN_REPORTS: 3,
@@ -889,53 +878,34 @@
       const OPTIONS = Object.freeze({
         outcome: Object.freeze(['Paid & Smooth', 'Delayed / Unpaid', 'Ghosted After Task', 'Ghosted After Interview', 'Role Mismatch']),
         roleCategory: Object.freeze(['Marketing', 'Tech', 'Sales', 'Design', 'Operations', 'Other']),
-        promisedPay: Object.freeze(['Unpaid (₹0)', '< ₹10k', '₹10k–₹25k', '₹25k–₹50k', '₹50k–₹1L', '₹1L–₹2L', '₹2L+']),
-        actuallyPaid: Object.freeze(['Full', 'Partial', 'None (₹0)', 'N/A (Ghosted)']),
-        delayTimeline: Object.freeze(['On Time / N/A', '< 1 Month', '1–3 Months', '3+ Months', 'Still Unpaid']),
+        promisedPay: Object.freeze(['Unpaid (₹0)', '< ₹10k', '₹10k–₹25k', '₹25k–₹50k', '₹50k–₹1L', '₹1L–₹2L', '₹2L+', 'Not Disclosed']),
+        actuallyPaid: Object.freeze(['Full', 'Partial', 'None (₹0)']),
+        delayTimeline: Object.freeze(['On Time', '< 1 Month', '1–3 Months', '3+ Months', 'Still Unpaid']),
         environment: Object.freeze(['Healthy & Supportive', 'Fast / High Pressure', 'Chaotic / Micromanaged', 'Toxic / Overtime', 'Hiring Stage Only']),
       });
 
-      const SAMPLE_VOTES = [
-        { company: 'Kestrel Labs', roleCategory: 'Tech', outcome: 'Paid & Smooth', promisedPay: '₹25k–₹50k', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Healthy & Supportive', quarter: 'Q4 2026' },
-        { company: 'Kestrel Labs', roleCategory: 'Design', outcome: 'Paid & Smooth', promisedPay: '₹25k–₹50k', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Fast / High Pressure', quarter: 'Q4 2026' },
-        { company: 'Kestrel Labs', roleCategory: 'Tech', outcome: 'Paid & Smooth', promisedPay: '₹50k–₹1L', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Healthy & Supportive', quarter: 'Q3 2026' },
-        { company: 'Velox Systems', roleCategory: 'Marketing', outcome: 'Ghosted After Task', promisedPay: '₹10k–₹25k', actuallyPaid: 'N/A (Ghosted)', delayTimeline: 'On Time / N/A', environment: 'Hiring Stage Only', quarter: 'Q4 2026' },
-        { company: 'Velox Systems', roleCategory: 'Design', outcome: 'Ghosted After Task', promisedPay: '₹10k–₹25k', actuallyPaid: 'N/A (Ghosted)', delayTimeline: 'On Time / N/A', environment: 'Hiring Stage Only', quarter: 'Q4 2026' },
-        { company: 'Velox Systems', roleCategory: 'Sales', outcome: 'Ghosted After Interview', promisedPay: '₹25k–₹50k', actuallyPaid: 'N/A (Ghosted)', delayTimeline: 'On Time / N/A', environment: 'Hiring Stage Only', quarter: 'Q3 2026' },
-        { company: 'Northstar Commerce', roleCategory: 'Operations', outcome: 'Delayed / Unpaid', promisedPay: '₹10k–₹25k', actuallyPaid: 'Partial', delayTimeline: '1–3 Months', environment: 'Chaotic / Micromanaged', quarter: 'Q4 2026' },
-        { company: 'Northstar Commerce', roleCategory: 'Marketing', outcome: 'Delayed / Unpaid', promisedPay: '₹10k–₹25k', actuallyPaid: 'None (₹0)', delayTimeline: 'Still Unpaid', environment: 'Toxic / Overtime', quarter: 'Q3 2026' },
-        { company: 'Northstar Commerce', roleCategory: 'Sales', outcome: 'Role Mismatch', promisedPay: '< ₹10k', actuallyPaid: 'Full', delayTimeline: '< 1 Month', environment: 'Chaotic / Micromanaged', quarter: 'Q3 2026' },
-        { company: 'Solstice AI', roleCategory: 'Tech', outcome: 'Paid & Smooth', promisedPay: '₹50k–₹1L', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Healthy & Supportive', quarter: 'Q4 2026' },
-        { company: 'Solstice AI', roleCategory: 'Design', outcome: 'Paid & Smooth', promisedPay: '₹50k–₹1L', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Healthy & Supportive', quarter: 'Q4 2026' },
-        { company: 'Verve Digital', roleCategory: 'Marketing', outcome: 'Delayed / Unpaid', promisedPay: '₹10k–₹25k', actuallyPaid: 'Partial', delayTimeline: '1–3 Months', environment: 'Fast / High Pressure', quarter: 'Q4 2026' },
-        { company: 'Verve Digital', roleCategory: 'Operations', outcome: 'Paid & Smooth', promisedPay: '₹10k–₹25k', actuallyPaid: 'Full', delayTimeline: '< 1 Month', environment: 'Fast / High Pressure', quarter: 'Q3 2026' },
-        { company: 'Orbit Stack', roleCategory: 'Tech', outcome: 'Paid & Smooth', promisedPay: '₹1L–₹2L', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Healthy & Supportive', quarter: 'Q4 2026' },
-        { company: 'Orbit Stack', roleCategory: 'Tech', outcome: 'Paid & Smooth', promisedPay: '₹50k–₹1L', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Healthy & Supportive', quarter: 'Q4 2026' },
-        { company: 'Pulsecraft Media', roleCategory: 'Marketing', outcome: 'Ghosted After Task', promisedPay: '< ₹10k', actuallyPaid: 'N/A (Ghosted)', delayTimeline: 'On Time / N/A', environment: 'Hiring Stage Only', quarter: 'Q4 2026' },
-      ];
-
       // 12 Curated Studio Folder Colors (plus Golden-Angle HSL expansion beyond 12)
       const FOLDER_PALETTE = [
-        { hue: 158, grad: 'linear-gradient(135deg,#064E3B 0%,#059669 52%,#6EE7B7 100%)' }, // Emerald
-        { hue: 222, grad: 'linear-gradient(135deg,#1E3A8A 0%,#2563EB 54%,#93C5FD 100%)' }, // Cobalt
-        { hue: 24,  grad: 'linear-gradient(135deg,#9A3412 0%,#EA580C 52%,#FDBA74 100%)' }, // Terracotta
-        { hue: 268, grad: 'linear-gradient(135deg,#4C1D95 0%,#7C3AED 54%,#C4B5FD 100%)' }, // Violet
-        { hue: 344, grad: 'linear-gradient(135deg,#881337 0%,#E11D48 52%,#FDA4AF 100%)' }, // Rose
-        { hue: 176, grad: 'linear-gradient(135deg,#115E59 0%,#0D9488 52%,#5EEAD4 100%)' }, // Teal
-        { hue: 40,  grad: 'linear-gradient(135deg,#92400E 0%,#D97706 52%,#FCD34D 100%)' }, // Amber
-        { hue: 200, grad: 'linear-gradient(135deg,#0C4A6E 0%,#0284C7 54%,#7DD3FC 100%)' }, // Ocean
-        { hue: 312, grad: 'linear-gradient(135deg,#701A75 0%,#C026D3 54%,#F0ABFC 100%)' }, // Plum
-        { hue: 244, grad: 'linear-gradient(135deg,#312E81 0%,#4F46E5 54%,#A5B4FC 100%)' }, // Indigo
-        { hue: 92,  grad: 'linear-gradient(135deg,#365314 0%,#65A30D 52%,#BEF264 100%)' }, // Moss
-        { hue: 10,  grad: 'linear-gradient(135deg,#7F1D1D 0%,#DC2626 54%,#FCA5A5 100%)' }, // Crimson
+        { hue: 158, grad: 'linear-gradient(135deg,#064E3B 0%,#059669 52%,#6EE7B7 100%)' },
+        { hue: 222, grad: 'linear-gradient(135deg,#1E3A8A 0%,#2563EB 54%,#93C5FD 100%)' },
+        { hue: 24,  grad: 'linear-gradient(135deg,#9A3412 0%,#EA580C 52%,#FDBA74 100%)' },
+        { hue: 268, grad: 'linear-gradient(135deg,#4C1D95 0%,#7C3AED 54%,#C4B5FD 100%)' },
+        { hue: 344, grad: 'linear-gradient(135deg,#881337 0%,#E11D48 52%,#FDA4AF 100%)' },
+        { hue: 176, grad: 'linear-gradient(135deg,#115E59 0%,#0D9488 52%,#5EEAD4 100%)' },
+        { hue: 40,  grad: 'linear-gradient(135deg,#92400E 0%,#D97706 52%,#FCD34D 100%)' },
+        { hue: 200, grad: 'linear-gradient(135deg,#0C4A6E 0%,#0284C7 54%,#7DD3FC 100%)' },
+        { hue: 312, grad: 'linear-gradient(135deg,#701A75 0%,#C026D3 54%,#F0ABFC 100%)' },
+        { hue: 244, grad: 'linear-gradient(135deg,#312E81 0%,#4F46E5 54%,#A5B4FC 100%)' },
+        { hue: 92,  grad: 'linear-gradient(135deg,#365314 0%,#65A30D 52%,#BEF264 100%)' },
+        { hue: 10,  grad: 'linear-gradient(135deg,#7F1D1D 0%,#DC2626 54%,#FCA5A5 100%)' },
       ];
 
       // 2. APPLICATION STATE
       const state = {
         view: 'home', homeSection: 'directory', legalTab: 'terms', dataState: 'loading',
         navScrollLockUntil: 0, sectionHighlightTimer: null, isSubmitting: false, activeCompanyId: null,
-        savedScrollY: 0, isLoading: true, liveVotes: [], localVotes: [], rawVotes: [],
-        searchQuery: '', activeFilter: 'all', sortBy: 'most_reports', isLiveMode: false,
+        savedScrollY: 0, isLoading: true, rawVotes: [],
+        searchQuery: '', activeFilter: 'all', sortBy: 'most_reports',
         modalStep: 1, voteStartTime: 0, lastSubmittedCompany: '', lastSubmittedExistsLive: false, toastTimer: null,
         folderGradients: new Map(),
         form: { company: '', outcome: '', roleCategory: '', promisedPay: '', actuallyPaid: '', delayTimeline: '', environment: '' },
@@ -949,7 +919,30 @@
       const hueDist = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
       const getCompanyGradient = (name) => FOLDER_PALETTE[hashString(normalizeKey(name)) % FOLDER_PALETTE.length].grad;
 
-      // Grid-Aware Distinct Color Algorithm: guarantees every displayed folder gets a distinct color
+      function generateSubmissionId() {
+        if (window.crypto?.getRandomValues) {
+          return Array.from(window.crypto.getRandomValues(new Uint8Array(10)), (b) => b.toString(16).padStart(2, '0')).join('');
+        }
+        return `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+      }
+
+      // Deep-link URL helpers for shareable company scorecards
+      function getCompanyShareUrl(companyId) {
+        return `${window.location.origin}${window.location.pathname}#company=${encodeURIComponent(companyId)}`;
+      }
+
+      function setHashRoute(hashStr) {
+        try {
+          const clean = hashStr ? (hashStr.startsWith('#') ? hashStr : `#${hashStr}`) : '';
+          if (window.location.hash === clean) return;
+          const nextUrl = `${window.location.pathname}${window.location.search}${clean}`;
+          history.replaceState(null, '', nextUrl);
+        } catch {
+          // Ignore in restricted iframe previews
+        }
+      }
+
+      // Grid-Aware Distinct Color Algorithm
       function assignDistinctFolderGradients(list) {
         const usedIdx = new Set();
         const assignedHues = [];
@@ -993,7 +986,9 @@
         'company','startup','random','hello','hi','hey','bruh','bro','fuck','shit','bitch','asshole','bastard','cunt',
         'dick','pussy','chutiya','madarchod','bhenchod','behenchod','bhosdike','gaand','lund','harami','randi',
       ]);
-      const PROFANITY_RE = /\b(fuck|fucker|fucking|shit|shitty|bitch|asshole|bastard|cunt|dickhead|pussy|retard|chutiya|madarchod|bhenchod|behenchod|bhosdike|bhosdi|gaand|lund|harami|randi|sex|porn|nude|viagra|crypto\s*giveaway|telegram|whatsapp)\b/i;
+      // Real tech companies like WhatsApp and Telegram are allowed; solicitation spam is still blocked separately
+      const PROFANITY_RE = /\b(fuck|fucker|fucking|shit|shitty|bitch|asshole|bastard|cunt|dickhead|pussy|retard|chutiya|madarchod|bhenchod|behenchod|bhosdike|bhosdi|gaand|lund|harami|randi|sex|porn|nude|viagra|crypto\s*giveaway)\b/i;
+      const SPAM_PROMO_RE = /\b(dm|contact|ping|message|join)\s+(me\s+)?(on\s+)?(whatsapp|telegram)\b/i;
       const MASH_RE = /(asdfg|sdfgh|dfghj|fghjk|ghjkl|qwert|werty|ertyu|rtyui|tyuio|yuiop|zxcvb|xcvbn|cvbnm|poiu|lkjh|mnbvc)/i;
 
       function validateCompanyName(raw) {
@@ -1011,6 +1006,7 @@
         const lower = clean.toLowerCase();
         if (SPAM_EXACT.has(lower)) return { valid: false, clean, reason: 'Please enter a real company or startup name.' };
         if (PROFANITY_RE.test(lower)) return { valid: false, clean, reason: 'Keep entries factual — abusive terms are blocked.' };
+        if (SPAM_PROMO_RE.test(lower)) return { valid: false, clean, reason: 'Promotional contact messages are not allowed.' };
         if (MASH_RE.test(lower.replace(/\s+/g, '')) || /[bcdfghjklmnpqrstvwxyz]{7,}/i.test(clean)) return { valid: false, clean, reason: 'Looks like random typing — check the company spelling.' };
         return { valid: true, clean, reason: '' };
       }
@@ -1061,7 +1057,7 @@
         return 0;
       }
 
-      // Client Cooldown & Local Storage
+      // Client Cooldown (UX guard; server-side Apps Script enforces authoritative limits)
       const getRateLog = () => {
         try {
           const arr = JSON.parse(localStorage.getItem(CONFIG.RATE_LIMIT_KEY) || '[]');
@@ -1081,9 +1077,6 @@
         return { allowed: true, message: '' };
       }
       const recordRateLimit = (companyKey) => { try { const l = getRateLog(); l.push({ companyKey, ts: Date.now() }); localStorage.setItem(CONFIG.RATE_LIMIT_KEY, JSON.stringify(l.slice(-10))); } catch {} };
-      const loadLocalVotes = () => { try { const v = JSON.parse(localStorage.getItem(CONFIG.LOCAL_STORAGE_KEY) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } };
-      const saveLocalVotes = (v) => { try { localStorage.setItem(CONFIG.LOCAL_STORAGE_KEY, JSON.stringify(v)); } catch {} };
-      const clearLocalVotes = () => { state.localVotes = []; try { localStorage.removeItem(CONFIG.LOCAL_STORAGE_KEY); } catch {} };
 
       function showToast(message) {
         const el = $('toastContainer');
@@ -1111,7 +1104,7 @@
         else fallback();
       }
 
-      // 4. CSV PARSING & LIVE SHEET FETCH
+      // 4. CSV PARSING & LIVE SHEET FETCH (ZERO INVENTED DEFAULTS, ZERO FAKE BACKUP COMPANIES)
       function parseCSV(text) {
         const rows = []; let row = [], cur = '', inQ = false;
         for (let i = 0; i < text.length; i++) {
@@ -1135,21 +1128,32 @@
         if (!rows || rows.length < 1) return { validHeader: false, votes: [] };
         const h = rows[0].map((x) => normalizeKey(x).replace(/[^a-z0-9]/g, ''));
         const roleIdx = h.indexOf('rolecategory') !== -1 ? h.indexOf('rolecategory') : h.indexOf('role');
-        const idx = { company: h.indexOf('company'), outcome: h.indexOf('outcome'), promisedPay: h.indexOf('promisedpay'), actuallyPaid: h.indexOf('actuallypaid'), delayTimeline: h.indexOf('delaytimeline'), environment: h.indexOf('environment'), quarter: h.indexOf('quarter'), roleCategory: roleIdx };
+        const idx = {
+          company: h.indexOf('company'),
+          outcome: h.indexOf('outcome'),
+          promisedPay: h.indexOf('promisedpay'),
+          actuallyPaid: h.indexOf('actuallypaid'),
+          delayTimeline: h.indexOf('delaytimeline'),
+          environment: h.indexOf('environment'),
+          quarter: h.indexOf('quarter'),
+          roleCategory: roleIdx,
+        };
         if (idx.company === -1) return { validHeader: false, votes: [] };
+
         const votes = [];
         for (let r = 1; r < rows.length; r++) {
           const c = rows[r], company = (c[idx.company] || '').trim();
           if (!company) continue;
+          // Keep blank cells strictly blank — never invent positive defaults
           votes.push({
             company,
             roleCategory: idx.roleCategory !== -1 ? (c[idx.roleCategory] || '').trim() : '',
-            outcome: (c[idx.outcome] || 'Paid & Smooth').trim(),
-            promisedPay: (c[idx.promisedPay] || '₹10k–₹25k').trim(),
-            actuallyPaid: (c[idx.actuallyPaid] || 'Full').trim(),
-            delayTimeline: (c[idx.delayTimeline] || 'On Time / N/A').trim(),
-            environment: (c[idx.environment] || 'Healthy & Supportive').trim(),
-            quarter: (c[idx.quarter] || getCurrentQuarter()).trim(),
+            outcome: idx.outcome !== -1 ? (c[idx.outcome] || '').trim() : '',
+            promisedPay: idx.promisedPay !== -1 ? (c[idx.promisedPay] || '').trim() : '',
+            actuallyPaid: idx.actuallyPaid !== -1 ? (c[idx.actuallyPaid] || '').trim() : '',
+            delayTimeline: idx.delayTimeline !== -1 ? (c[idx.delayTimeline] || '').trim() : '',
+            environment: idx.environment !== -1 ? (c[idx.environment] || '').trim() : '',
+            quarter: idx.quarter !== -1 ? (c[idx.quarter] || '').trim() : '',
           });
         }
         return { validHeader: true, votes };
@@ -1167,27 +1171,9 @@
         }
       }
 
-      function updateDataModeUI() {
-        const isSample = state.dataState === 'sample';
-        $('dataModeBadge')?.classList.toggle('hidden', !isSample);
-        $('sampleModeBanner')?.classList.toggle('hidden', !isSample);
-      }
-
-      function enterSampleMode() {
-        state.dataState = 'sample';
-        state.isLiveMode = false;
-        state.localVotes = loadLocalVotes();
-        state.rawVotes = [...SAMPLE_VOTES, ...state.localVotes];
-        setLoadingUI(false);
-        updateDataModeUI();
-        renderAll();
-      }
-
       async function loadData() {
         state.dataState = 'loading';
-        state.isLiveMode = false;
         state.rawVotes = [];
-        updateDataModeUI();
         setLoadingUI(true);
 
         let parsed = null;
@@ -1214,30 +1200,34 @@
         }
 
         if (parsed) {
-          state.isLiveMode = true;
-          state.liveVotes = parsed.votes;
-          clearLocalVotes();
-          state.rawVotes = [...state.liveVotes];
+          state.rawVotes = [...parsed.votes];
           state.dataState = parsed.votes.length > 0 ? 'live' : 'empty';
         } else {
-          // Explicit error state — NEVER silently mix or substitute sample data
           state.dataState = 'error';
-          state.isLiveMode = false;
           state.rawVotes = [];
           if ($('errorStateMsg')) {
             $('errorStateMsg').textContent = fetchErr?.name === 'AbortError'
-              ? 'The live Google Sheet timed out after 12 seconds. Retry below, or preview clearly labeled sample data.'
-              : 'The live Google Sheet could not be reached (or is blocked inside a sandboxed preview). Retry below, or preview sample data.';
+              ? 'The live Google Sheet timed out after 12 seconds. We never substitute fake companies — please retry.'
+              : 'The live Google Sheet could not be reached. We never substitute fake companies — check your connection and retry.';
           }
         }
 
         setLoadingUI(false);
-        updateDataModeUI();
         renderAll();
+        syncViewFromHash(false);
       }
 
-      // 5. AGGREGATION ENGINE
-      const topKey = (map, fb = '—') => Object.entries(map).sort((a, b) => b[1] - a[1])[0]?.[0] || fb;
+      // 5. HONEST AGGREGATION ENGINE (EXACT PER-FIELD DENOMINATORS, GHOSTING EXCLUDED FROM DELAY)
+      const topKey = (map, fb = 'Not reported') => Object.entries(map).sort((a, b) => b[1] - a[1])[0]?.[0] || fb;
+      const isGhostedVote = (v) => v.outcome.startsWith('Ghosted') || v.actuallyPaid === 'N/A (Ghosted)' || v.delayTimeline === 'N/A (Ghosted)';
+
+      function normalizeDelayBucket(v) {
+        if (isGhostedVote(v)) return ''; // Never count ghosting reports in payment delay stats
+        const raw = v.delayTimeline;
+        if (!raw || raw === 'N/A (Ghosted)') return '';
+        if (raw === 'On Time / N/A') return 'On Time'; // Normalize legacy non-ghosted rows
+        return raw;
+      }
 
       function aggregateCompanies(votes) {
         const map = new Map();
@@ -1252,42 +1242,56 @@
           const total = entry.votes.length;
           const isEarly = total < CONFIG.MIN_REPORTS;
           const outcomes = {}, pays = {}, delays = {}, envs = {}, roles = {};
-          let latestQuarter = 'Q4 2026', roleTotal = 0;
+          let latestQuarter = '', outcomeTotal = 0, envTotal = 0, delayTotal = 0, roleTotal = 0;
+          let paidFullCount = 0, paidPartialCount = 0, paidNoneCount = 0, ghostedPayCount = 0;
 
           entry.votes.forEach((v) => {
-            outcomes[v.outcome] = (outcomes[v.outcome] || 0) + 1;
-            pays[v.promisedPay] = (pays[v.promisedPay] || 0) + 1;
-            delays[v.delayTimeline] = (delays[v.delayTimeline] || 0) + 1;
-            envs[v.environment] = (envs[v.environment] || 0) + 1;
+            if (v.outcome) { outcomes[v.outcome] = (outcomes[v.outcome] || 0) + 1; outcomeTotal++; }
+            if (v.promisedPay) { pays[v.promisedPay] = (pays[v.promisedPay] || 0) + 1; }
+            if (v.environment) { envs[v.environment] = (envs[v.environment] || 0) + 1; envTotal++; }
             if (v.roleCategory) { roles[v.roleCategory] = (roles[v.roleCategory] || 0) + 1; roleTotal++; }
             if (v.quarter) latestQuarter = v.quarter;
+
+            const delayLabel = normalizeDelayBucket(v);
+            if (delayLabel) { delays[delayLabel] = (delays[delayLabel] || 0) + 1; delayTotal++; }
+
+            if (v.actuallyPaid === 'Full') paidFullCount++;
+            else if (v.actuallyPaid === 'Partial') paidPartialCount++;
+            else if (v.actuallyPaid === 'None (₹0)') paidNoneCount++;
+            else if (isGhostedVote(v)) ghostedPayCount++;
           });
+
+          const knownPayTotal = paidFullCount + paidPartialCount + paidNoneCount;
+          const paySplitTotal = knownPayTotal + ghostedPayCount;
+          const hasNonGhosted = knownPayTotal > 0;
+          const hasEnoughPayData = knownPayTotal >= CONFIG.MIN_REPORTS;
 
           const paidSmooth = outcomes['Paid & Smooth'] || 0;
           const ghosted = (outcomes['Ghosted After Task'] || 0) + (outcomes['Ghosted After Interview'] || 0);
           const delayed = outcomes['Delayed / Unpaid'] || 0;
           const healthy = envs['Healthy & Supportive'] || 0;
-          const nonGhosted = entry.votes.filter((v) => v.actuallyPaid !== 'N/A (Ghosted)');
-          const paidFullCount = nonGhosted.filter((v) => v.actuallyPaid === 'Full').length;
-          const paidPartialCount = nonGhosted.filter((v) => v.actuallyPaid === 'Partial').length;
-          const paidNoneCount = nonGhosted.filter((v) => v.actuallyPaid === 'None (₹0)').length;
-          const ghostedPayCount = total - nonGhosted.length;
-          const paidFullPct = nonGhosted.length ? Math.round((paidFullCount / nonGhosted.length) * 100) : 0;
-          const ghostedPct = Math.round((ghosted / total) * 100);
-          const delayedPct = Math.round((delayed / total) * 100);
-          const healthyPct = Math.round((healthy / total) * 100);
+
+          const paidFullPct = hasNonGhosted ? Math.round((paidFullCount / knownPayTotal) * 100) : 0;
+          const ghostedPct = outcomeTotal ? Math.round((ghosted / outcomeTotal) * 100) : 0;
+          const delayedPct = outcomeTotal ? Math.round((delayed / outcomeTotal) * 100) : 0;
+          const healthyPct = envTotal ? Math.round((healthy / envTotal) * 100) : 0;
 
           let verdictLabel = 'Mixed Signals', verdictType = 'mixed';
-          if (ghostedPct >= 50) { verdictLabel = 'Ghosting Alert'; verdictType = 'ghosting'; }
-          else if (delayedPct >= 40 || (nonGhosted.length && paidFullPct < 45)) { verdictLabel = 'Payout Caution'; verdictType = 'delayed'; }
-          else if (paidSmooth / total >= 0.55 && paidFullPct >= 70) { verdictLabel = 'Paid & Smooth'; verdictType = 'paid'; }
-          else if (ghosted > 0 && paidFullPct < 60) { verdictLabel = 'Ghosting Flagged'; verdictType = 'ghosting'; }
+          if (outcomeTotal >= CONFIG.MIN_REPORTS && ghostedPct >= 50) { verdictLabel = 'Ghosting Alert'; verdictType = 'ghosting'; }
+          else if ((outcomeTotal >= CONFIG.MIN_REPORTS && delayedPct >= 40) || (hasEnoughPayData && paidFullPct < 45)) { verdictLabel = 'Payout Caution'; verdictType = 'delayed'; }
+          else if (outcomeTotal >= CONFIG.MIN_REPORTS && paidSmooth / outcomeTotal >= 0.55 && hasEnoughPayData && paidFullPct >= 70) { verdictLabel = 'Paid & Smooth'; verdictType = 'paid'; }
+          else if (ghosted > 0 && hasEnoughPayData && paidFullPct < 60) { verdictLabel = 'Ghosting Flagged'; verdictType = 'ghosting'; }
+
+          const defaultDelayLabel = delayTotal === 0 && ghostedPayCount > 0 ? 'N/A (Ghosted)' : 'Not reported';
 
           return {
-            id: entry.id, name: entry.name, total, isEarly, outcomes, pays, delays, envs, roles, roleTotal, latestQuarter,
-            paidFullPct, ghostedPct, delayedPct, healthyPct, hasNonGhosted: nonGhosted.length > 0,
-            nonGhostedTotal: nonGhosted.length, paidFullCount, paidPartialCount, paidNoneCount, ghostedPayCount,
-            topPay: topKey(pays), topDelay: topKey(delays), topEnv: topKey(envs),
+            id: entry.id, name: entry.name, total, isEarly,
+            outcomes, outcomeTotal, pays, delays, delayTotal, envs, envTotal, roles, roleTotal,
+            latestQuarter: latestQuarter || '—',
+            paidFullPct, ghostedPct, delayedPct, healthyPct,
+            hasNonGhosted, hasEnoughPayData, knownPayTotal, paySplitTotal,
+            paidFullCount, paidPartialCount, paidNoneCount, ghostedPayCount,
+            topPay: topKey(pays), topDelay: topKey(delays, defaultDelayLabel), topEnv: topKey(envs),
             verdictLabel, verdictType, gradient: state.folderGradients.get(entry.id) || getCompanyGradient(entry.name),
           };
         });
@@ -1297,21 +1301,21 @@
         const q = normalizeKey(state.searchQuery);
         const list = aggregateCompanies(state.rawVotes).filter((c) => {
           if (q && !normalizeKey(c.name).includes(q)) return false;
-          if (state.activeFilter === 'paid') return !c.isEarly && c.verdictType === 'paid';
-          if (state.activeFilter === 'ghosted') return c.ghostedPct >= 30;
-          if (state.activeFilter === 'delayed') return c.delayedPct >= 25 || (c.hasNonGhosted && c.paidFullPct < 55);
-          if (state.activeFilter === 'healthy') return c.healthyPct >= 40;
+          if (state.activeFilter === 'paid') return !c.isEarly && c.hasEnoughPayData && c.verdictType === 'paid';
+          if (state.activeFilter === 'ghosted') return !c.isEarly && c.outcomeTotal >= CONFIG.MIN_REPORTS && c.ghostedPct >= 30;
+          if (state.activeFilter === 'delayed') return !c.isEarly && ((c.outcomeTotal >= CONFIG.MIN_REPORTS && c.delayedPct >= 25) || (c.hasEnoughPayData && c.paidFullPct < 55));
+          if (state.activeFilter === 'healthy') return !c.isEarly && c.envTotal >= CONFIG.MIN_REPORTS && c.healthyPct >= 40;
           return true;
         });
 
         return list.sort((a, b) => {
-          if (state.sortBy === 'highest_paid') return (Number(a.isEarly) - Number(b.isEarly)) || (b.paidFullPct - a.paidFullPct) || (b.total - a.total);
+          if (state.sortBy === 'highest_paid') return (Number(!a.hasEnoughPayData) - Number(!b.hasEnoughPayData)) || (b.paidFullPct - a.paidFullPct) || (b.total - a.total);
           if (state.sortBy === 'most_ghosting') return (Number(a.isEarly) - Number(b.isEarly)) || (b.ghostedPct - a.ghostedPct) || (b.total - a.total);
           return (b.total - a.total) || a.name.localeCompare(b.name);
         });
       }
 
-      // 6. VIEW NAVIGATION & ACTIVE PILLS
+      // 6. VIEW NAVIGATION, ACTIVE PILLS & HASH DEEP-LINKING
       function updateNavPills() {
         const aD = 'bg-[#1A1A1D] text-white shadow-[0_6px_14px_-4px_rgba(17,17,19,0.3)]';
         const iD = 'text-[#52525B] hover:text-[#111113] hover:bg-[#F4F3EE]';
@@ -1326,12 +1330,13 @@
         $('mobTabInsights').className = `nav-pill-item px-2.5 py-1.5 rounded-full text-[11.5px] font-semibold ${isIns ? aM : iM}`;
       }
 
-      function showHome({ scrollToTop = false, restoreScroll = false, targetSection = 'directory' } = {}) {
+      function showHome({ scrollToTop = false, restoreScroll = false, targetSection = 'directory', updateUrl = true } = {}) {
         state.view = 'home'; state.activeCompanyId = null; state.homeSection = targetSection;
         $('homeView').classList.remove('hidden');
         $('dossierView').classList.add('hidden');
         $('insightsView').classList.add('hidden');
         $('legalView').classList.add('hidden');
+        if (updateUrl) setHashRoute(targetSection === 'how-it-works' ? '#how-it-works' : '');
         updateNavPills();
         observeScrollReveals();
 
@@ -1348,25 +1353,50 @@
         else if (scrollToTop) { state.navScrollLockUntil = Date.now() + 700; window.scrollTo({ top: 0, behavior: 'smooth' }); }
       }
 
-      function openDossier(companyId) {
+      function openDossier(companyId, updateUrl = true) {
         if (state.view === 'home') state.savedScrollY = window.scrollY || 0;
         state.view = 'dossier'; state.activeCompanyId = companyId;
         $('homeView').classList.add('hidden'); $('insightsView').classList.add('hidden'); $('legalView').classList.add('hidden'); $('dossierView').classList.remove('hidden');
+        if (updateUrl) setHashRoute(`#company=${encodeURIComponent(companyId)}`);
         hideSearchDropdown(); updateNavPills(); renderDossier(companyId); window.scrollTo({ top: 0, behavior: 'auto' });
       }
 
-      function openInsights() {
+      function openInsights(updateUrl = true) {
         if (state.view === 'home') state.savedScrollY = window.scrollY || 0;
         state.view = 'insights'; state.activeCompanyId = null;
         $('homeView').classList.add('hidden'); $('dossierView').classList.add('hidden'); $('legalView').classList.add('hidden'); $('insightsView').classList.remove('hidden');
+        if (updateUrl) setHashRoute('#insights');
         hideSearchDropdown(); updateNavPills(); renderInsights(); window.scrollTo({ top: 0, behavior: 'auto' });
       }
 
-      function openLegal(tab = 'terms') {
+      function openLegal(tab = 'terms', updateUrl = true) {
         if (state.view === 'home') state.savedScrollY = window.scrollY || 0;
         state.view = 'legal'; state.legalTab = tab; state.activeCompanyId = null;
         $('homeView').classList.add('hidden'); $('dossierView').classList.add('hidden'); $('insightsView').classList.add('hidden'); $('legalView').classList.remove('hidden');
+        if (updateUrl) setHashRoute(`#legal=${encodeURIComponent(tab)}`);
         hideSearchDropdown(); updateNavPills(); renderLegalView(); window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+
+      function syncViewFromHash(allowResetHome = true) {
+        const hash = (window.location.hash || '').replace(/^#/, '');
+        if (!hash) {
+          if (allowResetHome && state.view !== 'home') showHome({ restoreScroll: true, updateUrl: false });
+          return;
+        }
+        if (hash.startsWith('company=')) {
+          const targetId = normalizeKey(decodeURIComponent(hash.slice('company='.length)));
+          if (!targetId || state.dataState !== 'live') return;
+          const match = aggregateCompanies(state.rawVotes).find((c) => c.id === targetId);
+          if (match) openDossier(match.id, false);
+          else showToast('That company scorecard was not found in the live directory.');
+        } else if (hash === 'insights') {
+          openInsights(false);
+        } else if (hash === 'how-it-works') {
+          showHome({ targetSection: 'how-it-works', updateUrl: false });
+        } else if (hash.startsWith('legal=')) {
+          const tab = decodeURIComponent(hash.slice('legal='.length));
+          openLegal(['terms', 'privacy', 'methodology'].includes(tab) ? tab : 'terms', false);
+        }
       }
 
       function renderLegalView() {
@@ -1388,12 +1418,12 @@
             <h1 class="font-serif text-[34px] sm:text-[42px] leading-tight text-[#111113]">Privacy Policy <span class="text-sm font-sans font-bold text-amber-700 align-middle">(Draft)</span></h1>
             <p><strong>What We Collect:</strong> Only the structured fields you select — company name, broad role category (e.g., Tech, Marketing), tap-only pay/delay/outcome/environment options, and the calendar quarter (e.g., Q4 2026).</p>
             <p><strong>What We Don't Collect:</strong> No user accounts, logins, names, personal emails, phone numbers, exact job titles, or exact submission timestamps are published in the directory.</p>
-            <p><strong>Local Browser Storage &amp; Hosting:</strong> Browser <code>localStorage</code> is used solely for short anti-spam submission cooldowns and optional offline sample previews. Static files are hosted on GitHub Pages and structured records are stored via Google Sheets / Apps Script.</p>`,
+            <p><strong>Local Browser Storage &amp; Hosting:</strong> Browser <code>localStorage</code> is used solely for short anti-spam submission cooldowns. Static files are hosted on GitHub Pages and structured records are stored via Google Sheets / Apps Script.</p>`,
           methodology: `
             <h1 class="font-serif text-[34px] sm:text-[42px] leading-tight text-[#111113]">Scoring Methodology <span class="text-sm font-sans font-bold text-amber-700 align-middle">(Draft)</span></h1>
-            <p><strong>Early Data Threshold (&lt; 3 Reports):</strong> Companies with fewer than 3 moderated reports display an <strong>Early Data</strong> badge and hide all percentages so 1 or 2 submissions are never mistaken for a statistical consensus.</p>
-            <p><strong>Paid-in-Full &amp; Ghosting Rates:</strong> Once a company reaches 3+ reports, <em>Paid Full %</em> is calculated strictly across non-ghosted reports, while <em>Ghosted %</em> combines Ghosted After Task and Ghosted After Interview out of total reports. Exact report counts are always shown beside every score.</p>
-            <p><strong>Data Separation:</strong> Live moderated data is never mixed with sample demo data. If the live sheet is unreachable, an explicit error screen is shown and sample data is only displayed if you opt in.</p>`,
+            <p><strong>Early Data Threshold (&lt; 3 Reports):</strong> Companies with fewer than 3 moderated reports display an <strong>Early Data</strong> badge and hide all percentages. Payout percentages also require at least 3 non-ghosted payout reports so 1 report never shows as "100% Paid".</p>
+            <p><strong>Blank Cells &amp; Ghosting Handling:</strong> Missing cells in the database are never filled in with default positive answers. Ghosting reports are stored as <em>N/A (Ghosted)</em> and strictly excluded from Paid Full % and Payout Delay charts so ghosting is never counted as "On Time".</p>
+            <p><strong>No Fabricated Backups:</strong> If the live feed is empty or unreachable, we show an explicit empty or error screen — never placeholder companies.</p>`,
         };
         $('legalContent').innerHTML = docs[state.legalTab] || docs.terms;
       }
@@ -1403,10 +1433,10 @@
         const bar = $('directoryFilterBar'); if (!bar) return;
         const counts = {
           all: all.length,
-          paid: all.filter((c) => !c.isEarly && c.verdictType === 'paid').length,
-          ghosted: all.filter((c) => c.ghostedPct >= 30).length,
-          delayed: all.filter((c) => c.delayedPct >= 25 || (c.hasNonGhosted && c.paidFullPct < 55)).length,
-          healthy: all.filter((c) => c.healthyPct >= 40).length,
+          paid: all.filter((c) => !c.isEarly && c.hasEnoughPayData && c.verdictType === 'paid').length,
+          ghosted: all.filter((c) => !c.isEarly && c.outcomeTotal >= CONFIG.MIN_REPORTS && c.ghostedPct >= 30).length,
+          delayed: all.filter((c) => !c.isEarly && ((c.outcomeTotal >= CONFIG.MIN_REPORTS && c.delayedPct >= 25) || (c.hasEnoughPayData && c.paidFullPct < 55))).length,
+          healthy: all.filter((c) => !c.isEarly && c.envTotal >= CONFIG.MIN_REPORTS && c.healthyPct >= 40).length,
         };
         const tabs = [
           ['all', 'All Companies'], ['paid', 'Paid & Smooth'], ['ghosted', 'Ghosted'],
@@ -1422,11 +1452,14 @@
       }
 
       function renderFolderCard(c, idx) {
-        const isSample = state.dataState === 'sample';
         const badgeLabel = c.isEarly ? 'Early Data' : c.verdictLabel;
-        const primaryMetric = c.isEarly
-          ? 'Early Data (< 3 reports)'
-          : (c.hasNonGhosted ? `${c.paidFullPct}% Paid` : `${c.ghostedPct}% Ghosted`);
+        let primaryMetric;
+        if (c.isEarly) primaryMetric = 'Early Data (< 3 reports)';
+        else if (c.hasEnoughPayData) primaryMetric = `${c.paidFullPct}% Paid`;
+        else if (c.outcomeTotal >= CONFIG.MIN_REPORTS && c.ghostedPct >= 50) primaryMetric = `${c.ghostedPct}% Ghosted`;
+        else if (c.knownPayTotal > 0) primaryMetric = `${c.paidFullCount}/${c.knownPayTotal} Paid (< 3 pay)`;
+        else primaryMetric = `${c.total} Reports`;
+
         const accentMap = { paid: ['text-emerald-400', 'bg-emerald-400'], ghosting: ['text-indigo-300', 'bg-indigo-300'], delayed: ['text-rose-300', 'bg-rose-400'], mixed: ['text-amber-300', 'bg-amber-300'] };
         const [metricCls, dotCls] = c.isEarly ? ['text-emerald-400', 'bg-emerald-400'] : (accentMap[c.verdictType] || accentMap.mixed);
         const badgeTextCls = c.isEarly ? 'text-emerald-300' : 'text-white';
@@ -1438,8 +1471,6 @@
               <div class="receipt-sheet receipt-sheet-1" aria-hidden="true"><div class="sheet-line w-3/4"></div><div class="sheet-line w-1/2"></div><div class="sheet-line w-2/3"></div></div>
               <div class="receipt-sheet receipt-sheet-2" aria-hidden="true"><div class="sheet-line w-4/5"></div><div class="sheet-line w-3/5"></div><div class="sheet-line w-2/3"></div></div>
               <div class="receipt-sheet receipt-sheet-3" aria-hidden="true"><div class="sheet-line w-2/3"></div><div class="sheet-line w-1/2"></div></div>
-
-              ${isSample ? '<div class="absolute top-3.5 left-3.5 z-10"><span class="px-2 py-0.5 rounded-full bg-amber-400 text-[#111113] text-[10.5px] font-bold uppercase tracking-wide shadow">Sample</span></div>' : ''}
 
               <div class="absolute top-3.5 right-3.5 z-10">
                 <span class="folder-status-badge inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold ${badgeTextCls}">
@@ -1482,8 +1513,7 @@
         errBox.classList.add('hidden');
 
         const all = aggregateCompanies(state.rawVotes), filtered = getFilteredSortedCompanies();
-        const modePrefix = state.dataState === 'sample' ? 'Sample: ' : '';
-        $('directorySummaryBadge').textContent = `${modePrefix}${all.length} ${all.length === 1 ? 'company' : 'companies'} · ${state.rawVotes.length} ${state.rawVotes.length === 1 ? 'report' : 'reports'}`;
+        $('directorySummaryBadge').textContent = `${all.length} ${all.length === 1 ? 'company' : 'companies'} · ${state.rawVotes.length} ${state.rawVotes.length === 1 ? 'report' : 'reports'}`;
         renderFilterBar(all);
 
         if (state.dataState === 'empty') {
@@ -1500,7 +1530,7 @@
           const q = state.searchQuery.trim();
           const hasFilter = state.activeFilter !== 'all' || Boolean(q);
           resetBtn.classList.toggle('hidden', !hasFilter);
-          $('emptyStateSub').innerHTML = q ? `No reports for <strong class="text-[#111113]">${escapeHTML(q)}</strong> yet. Worked or interviewed there?` : 'No company folders match this filter yet.';
+          $('emptyStateSub').innerHTML = q ? `No reports for <strong class="text-[#111113]">${escapeHTML(q)}</strong> yet. Worked or interviewed there?` : 'No company folders match this filter yet (filters require 3+ reports).';
           $('emptyStateAddBtn').textContent = q ? `+ Start folder for "${q}"` : '+ Start a new folder';
           return;
         }
@@ -1534,7 +1564,7 @@
           ? matches.map((c) => {
             const sub = c.isEarly
               ? `Early Data · ${c.topPay}`
-              : `${c.verdictLabel} · ${c.hasNonGhosted ? `${c.paidFullPct}% Paid` : `${c.ghostedPct}% Ghosted`}`;
+              : (c.hasEnoughPayData ? `${c.verdictLabel} · ${c.paidFullPct}% Paid` : `${c.verdictLabel} · ${c.ghostedPct}% Ghosted`);
             return `
             <button type="button" data-dd-company="${escapeHTML(c.id)}" class="dropdown-item w-full text-left px-3.5 py-2.5 rounded-[14px] hover:bg-[#F7F6F2] flex items-center justify-between gap-3">
               <div class="min-w-0">
@@ -1551,9 +1581,9 @@
 
         if (!exact) {
           html += `<div class="${matches.length ? 'mt-1 pt-1 border-t border-black/[0.06]' : ''}">
-            <button type="button" id="ddCreateCompanyBtn" class="dropdown-item w-full text-left px-3.5 py-2.5 rounded-[14px] bg-[#F7F6F2] hover:bg-[#EAE8E1] flex items-center justify-between gap-3">
-              <span class="text-[13.5px] font-semibold text-[#111113] truncate">+ Start folder for "${escapeHTML(rawQ)}"</span>
-              <span class="text-[11.5px] font-bold text-[#047857] shrink-0">5 taps →</span>
+            <button type="button" id="ddCreateCompanyBtn" class="dropdown-item w-full text-left px-3.5 py-2.5 rounded-[14px] bg-[#1A1A1D] hover:bg-black text-white flex items-center justify-between gap-3">
+              <span class="text-[13.5px] font-semibold truncate">+ Start folder for "${escapeHTML(rawQ)}"</span>
+              <span class="text-[11.5px] font-bold text-emerald-400 shrink-0">Log receipt →</span>
             </button></div>`;
         }
 
@@ -1564,9 +1594,10 @@
       const hideSearchDropdown = () => $('searchDropdown')?.classList.add('hidden');
 
       // 8. DOSSIER & INSIGHTS RENDERERS
-      function renderBarRows(countMap, total, color, hidePct = false) {
+      function renderBarRows(countMap, total, color, forceHidePct = false) {
         const entries = Object.entries(countMap).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
-        if (!entries.length) return '<p class="text-sm text-[#71717A]">No data logged yet.</p>';
+        if (!entries.length || total <= 0) return '<p class="text-sm text-[#71717A]">No data logged yet.</p>';
+        const hidePct = forceHidePct || total < CONFIG.MIN_REPORTS;
         return entries.map(([label, n]) => {
           if (hidePct) {
             return `<div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#FAF9F6] border border-black/[0.06] text-[13.5px]">
@@ -1596,16 +1627,28 @@
         const idx = list.findIndex((x) => x.id === companyId);
         $('dossierPrevBtn').onclick = () => openDossier(list[(idx - 1 + list.length) % list.length].id);
         $('dossierNextBtn').onclick = () => openDossier(list[(idx + 1) % list.length].id);
-        $('dossierShareBtn').onclick = () => copyToClipboard(`Check ${c.name} on Receipts (${c.total} reports · ${c.isEarly ? 'Early Data' : c.verdictLabel}): ${window.location.href}`, `Copied ${c.name} scorecard link!`);
+        $('dossierShareBtn').onclick = () => {
+          const shareUrl = getCompanyShareUrl(c.id);
+          copyToClipboard(`Check ${c.name} on Receipts (${c.total} reports · ${c.isEarly ? 'Early Data' : c.verdictLabel}): ${shareUrl}`, `Copied ${c.name} scorecard link!`);
+        };
 
         const r = 46, circ = 2 * Math.PI * r;
-        const offset = c.isEarly ? circ : circ - ((c.hasNonGhosted ? c.paidFullPct : 0) / 100) * circ;
-        const fullS = Math.round((c.paidFullCount / c.total) * 100);
-        const partS = Math.round((c.paidPartialCount / c.total) * 100);
-        const noneS = Math.round((c.paidNoneCount / c.total) * 100);
+        const showPaidPct = !c.isEarly && c.hasEnoughPayData;
+        const offset = showPaidPct ? circ - (c.paidFullPct / 100) * circ : circ;
+        const ringPrimary = c.isEarly
+          ? 'Early'
+          : (showPaidPct ? `${c.paidFullPct}%` : (c.knownPayTotal > 0 ? `${c.paidFullCount}/${c.knownPayTotal}` : 'N/A'));
+        const ringSub = c.isEarly
+          ? `${c.total}/3 reports`
+          : (showPaidPct ? `Paid (${c.paidFullCount}/${c.knownPayTotal})` : (c.knownPayTotal > 0 ? 'Paid (< 3 pay)' : 'No pay data'));
+
+        const splitDenom = c.paySplitTotal || 1;
+        const showSplitPct = !c.isEarly && c.paySplitTotal >= CONFIG.MIN_REPORTS;
+        const fullS = Math.round((c.paidFullCount / splitDenom) * 100);
+        const partS = Math.round((c.paidPartialCount / splitDenom) * 100);
+        const noneS = Math.round((c.paidNoneCount / splitDenom) * 100);
         const ghostS = Math.max(0, 100 - fullS - partS - noneS);
         const dotCls = c.isEarly ? 'bg-emerald-500' : ({ paid: 'bg-emerald-500', ghosting: 'bg-indigo-500', delayed: 'bg-rose-500', mixed: 'bg-amber-500' }[c.verdictType]);
-        const isSample = state.dataState === 'sample';
 
         $('dossierContent').innerHTML = `
           <div class="max-w-[1000px] mx-auto px-4 sm:px-8 pt-4 sm:pt-6">
@@ -1614,7 +1657,7 @@
                 <div class="absolute inset-0 opacity-95" style="background:${grad};"></div>
                 <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/15"></div>
                 <div class="relative z-10 flex items-center justify-between gap-2 pl-2">
-                  <span class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-white/80">${isSample ? 'Sample' : 'Dossier'}</span>
+                  <span class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-white/80">Dossier</span>
                   <span class="px-2.5 py-0.5 rounded-full bg-black/40 border border-white/20 text-[10.5px] font-semibold">${escapeHTML(c.latestQuarter)}</span>
                 </div>
                 <div class="relative z-10 flex flex-col items-center justify-center pl-2 my-2">
@@ -1624,8 +1667,8 @@
                       <circle id="dossierRingCircle" class="ring-progress" cx="56" cy="56" r="${r}" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${circ}" />
                     </svg>
                     <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-2">
-                      <span class="font-sans font-extrabold text-[22px] sm:text-[26px] leading-none tabular-nums">${c.isEarly ? 'Early' : (c.hasNonGhosted ? `${c.paidFullPct}%` : 'N/A')}</span>
-                      <span class="mt-1 text-[9.5px] font-semibold uppercase tracking-[0.08em] text-white/85">${c.isEarly ? `${c.total}/3 reports` : (c.hasNonGhosted ? `Paid (${c.paidFullCount}/${c.nonGhostedTotal})` : 'No pay data')}</span>
+                      <span class="font-sans font-extrabold text-[22px] sm:text-[26px] leading-none tabular-nums">${ringPrimary}</span>
+                      <span class="mt-1 text-[9.5px] font-semibold uppercase tracking-[0.08em] text-white/85">${ringSub}</span>
                     </div>
                   </div>
                 </div>
@@ -1640,10 +1683,9 @@
                   <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-black/[0.08] text-[12px] font-bold ${c.isEarly ? 'text-[#047857]' : 'text-[#111113]'} shadow-sm">
                     <span class="w-2 h-2 rounded-full ${dotCls}"></span>${escapeHTML(c.isEarly ? 'Early Data (< 3 reports)' : c.verdictLabel)}
                   </span>
-                  ${isSample ? '<span class="px-2.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-[11px] font-bold text-amber-900">Sample Data</span>' : ''}
                 </div>
                 <h1 class="font-serif text-[38px] sm:text-[52px] leading-[1.03] tracking-[-0.02em] text-[#111113]">${escapeHTML(c.name)}</h1>
-                <p class="mt-2.5 text-[14.5px] sm:text-[15.5px] text-[#52525B]">Based on <strong class="text-[#111113]">${c.total}</strong> structured applicant &amp; employee ${c.total === 1 ? 'report' : 'reports'} · Latest activity ${escapeHTML(c.latestQuarter)}</p>
+                <p class="mt-2.5 text-[14.5px] sm:text-[15.5px] text-[#52525B]">Community-reported across <strong class="text-[#111113]">${c.total}</strong> structured ${c.total === 1 ? 'report' : 'reports'} · Latest activity ${escapeHTML(c.latestQuarter)}</p>
                 <div class="mt-5 flex flex-wrap items-center justify-center md:justify-start gap-2.5">
                   <button id="dossierAddVoteBtn" type="button" class="btn-graphite px-5 py-2.5 rounded-full text-[13.5px] font-semibold inline-flex items-center gap-2"><span>+ Add Your Receipt</span><span class="btn-arrow" aria-hidden="true">→</span></button>
                 </div>
@@ -1661,15 +1703,15 @@
 
               <div class="mb-8 pb-8 border-b border-black/[0.07]">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                  <h2 class="text-xs font-bold uppercase tracking-[0.09em] text-[#71717A]">Payout Split (${c.total} ${c.total === 1 ? 'report' : 'reports'})</h2>
+                  <h2 class="text-xs font-bold uppercase tracking-[0.09em] text-[#71717A]">Payout Split (${c.paySplitTotal} ${c.paySplitTotal === 1 ? 'report' : 'reports'})</h2>
                   <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] font-semibold text-[#52525B]">
-                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#059669]"></span>Full ${c.isEarly ? `(${c.paidFullCount})` : `${fullS}% (${c.paidFullCount})`}</span>
-                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#D97706]"></span>Partial ${c.isEarly ? `(${c.paidPartialCount})` : `${partS}% (${c.paidPartialCount})`}</span>
-                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#E11D48]"></span>None ${c.isEarly ? `(${c.paidNoneCount})` : `${noneS}% (${c.paidNoneCount})`}</span>
-                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#6366F1]"></span>Ghosted ${c.isEarly ? `(${c.ghostedPayCount})` : `${ghostS}% (${c.ghostedPayCount})`}</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#059669]"></span>Full ${showSplitPct ? `${fullS}% (${c.paidFullCount})` : `(${c.paidFullCount})`}</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#D97706]"></span>Partial ${showSplitPct ? `${partS}% (${c.paidPartialCount})` : `(${c.paidPartialCount})`}</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#E11D48]"></span>None ${showSplitPct ? `${noneS}% (${c.paidNoneCount})` : `(${c.paidNoneCount})`}</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#6366F1]"></span>Ghosted ${showSplitPct ? `${ghostS}% (${c.ghostedPayCount})` : `(${c.ghostedPayCount})`}</span>
                   </div>
                 </div>
-                ${c.isEarly
+                ${!showSplitPct
                   ? `<div class="rounded-xl bg-[#FAF9F6] border border-black/[0.06] px-3.5 py-2.5 text-[12.5px] font-medium text-[#52525B]">Percentage bar unlocks at ${CONFIG.MIN_REPORTS} reports.</div>`
                   : `<div class="h-3.5 rounded-full bg-[#F1EFE9] overflow-hidden flex">
                       ${fullS > 0 ? `<div style="width:${fullS}%;background:#059669;" title="Paid in Full"></div>` : ''}
@@ -1680,15 +1722,19 @@
               </div>
 
               <div class="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 mb-8">
-                <div><h2 class="text-xs font-bold uppercase tracking-[0.09em] text-[#71717A] mb-4">Hiring &amp; Payout Outcomes (${c.total})</h2><div class="space-y-3.5">${renderBarRows(c.outcomes, c.total, '#1A1A1D', c.isEarly)}</div></div>
-                <div><h2 class="text-xs font-bold uppercase tracking-[0.09em] text-[#71717A] mb-4">Work Environment Signals (${c.total})</h2><div class="space-y-3.5">${renderBarRows(c.envs, c.total, '#047857', c.isEarly)}</div></div>
+                <div><h2 class="text-xs font-bold uppercase tracking-[0.09em] text-[#71717A] mb-4">Hiring &amp; Payout Outcomes (${c.outcomeTotal})</h2><div class="space-y-3.5">${renderBarRows(c.outcomes, c.outcomeTotal, '#1A1A1D', c.isEarly)}</div></div>
+                <div><h2 class="text-xs font-bold uppercase tracking-[0.09em] text-[#71717A] mb-4">Work Environment Signals (${c.envTotal})</h2><div class="space-y-3.5">${renderBarRows(c.envs, c.envTotal, '#047857', c.isEarly)}</div></div>
               </div>
 
-              <!-- Reported Broad Role Categories Breakdown -->
-              <div class="mb-8 pb-8 border-b border-black/[0.07]">
-                <h2 class="text-xs font-bold uppercase tracking-[0.09em] text-[#71717A] mb-4">Reported Role Categories ${c.roleTotal ? `(${c.roleTotal})` : ''}</h2>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  ${c.roleTotal > 0 ? renderBarRows(c.roles, c.roleTotal, '#2563EB', c.isEarly) : '<p class="text-[13.5px] text-[#71717A]">No broad role categories logged yet for this company.</p>'}
+              <!-- Payout Delay (Strictly Non-Ghosted) & Role Categories -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 mb-8 pb-8 border-b border-black/[0.07]">
+                <div>
+                  <h2 class="text-xs font-bold uppercase tracking-[0.09em] text-[#71717A] mb-4">Payout Timing — Non-Ghosted Only (${c.delayTotal})</h2>
+                  <div class="space-y-3.5">${c.delayTotal > 0 ? renderBarRows(c.delays, c.delayTotal, '#2563EB', c.isEarly) : '<p class="text-[13.5px] text-[#71717A]">No non-ghosted payout timing reports yet.</p>'}</div>
+                </div>
+                <div>
+                  <h2 class="text-xs font-bold uppercase tracking-[0.09em] text-[#71717A] mb-4">Reported Role Categories (${c.roleTotal})</h2>
+                  <div class="space-y-3.5">${c.roleTotal > 0 ? renderBarRows(c.roles, c.roleTotal, '#7C3AED', c.isEarly) : '<p class="text-[13.5px] text-[#71717A]">No broad role categories logged yet.</p>'}</div>
                 </div>
               </div>
 
@@ -1710,25 +1756,31 @@
       function renderInsights() {
         const votes = state.rawVotes, companies = aggregateCompanies(votes);
         if (!votes.length) {
-          $('insightsKpiGrid').innerHTML = `<div class="col-span-2 lg:col-span-4 editorial-tile rounded-[22px] p-6 text-center text-sm text-[#52525B]">${state.dataState === 'error' ? 'Live feed unavailable. Return to the directory to retry or preview sample data.' : 'No moderated reports published yet.'}</div>`;
+          $('insightsKpiGrid').innerHTML = `<div class="col-span-2 lg:col-span-4 editorial-tile rounded-[22px] p-6 text-center text-sm text-[#52525B]">${state.dataState === 'error' ? 'Live feed unavailable. Return to the directory to retry.' : 'No moderated reports published yet.'}</div>`;
           $('insightsOutcomeChart').innerHTML = '<p class="text-sm text-[#71717A]">No reports yet.</p>';
-          $('insightsDelayChart').innerHTML = '<p class="text-sm text-[#71717A]">No reports yet.</p>';
+          $('insightsDelayChart').innerHTML = '<p class="text-sm text-[#71717A]">No non-ghosted timing reports yet.</p>';
           $('insightsTopCompanies').innerHTML = '<p class="text-sm text-[#71717A] py-2">No companies tracked yet.</p>';
           return;
         }
 
-        const total = votes.length, isEarlyTotal = total < CONFIG.MIN_REPORTS;
-        const nonGhosted = votes.filter((v) => v.actuallyPaid !== 'N/A (Ghosted)');
-        const paidFullCount = nonGhosted.filter((v) => v.actuallyPaid === 'Full').length;
-        const ghostCount = votes.filter((v) => v.outcome.startsWith('Ghosted')).length;
-        const paidPct = nonGhosted.length ? Math.round((paidFullCount / nonGhosted.length) * 100) : 0;
-        const ghostPct = Math.round((ghostCount / total) * 100);
+        const total = votes.length;
+        const outcomeVotes = votes.filter((v) => v.outcome);
+        const nonGhostedKnown = votes.filter((v) => ['Full', 'Partial', 'None (₹0)'].includes(v.actuallyPaid));
+        const paidFullCount = nonGhostedKnown.filter((v) => v.actuallyPaid === 'Full').length;
+        const ghostCount = outcomeVotes.filter((v) => v.outcome.startsWith('Ghosted')).length;
+
+        const paidLabel = nonGhostedKnown.length >= CONFIG.MIN_REPORTS
+          ? `${Math.round((paidFullCount / nonGhostedKnown.length) * 100)}%`
+          : (nonGhostedKnown.length ? `${paidFullCount}/${nonGhostedKnown.length}` : 'N/A');
+        const ghostLabel = outcomeVotes.length >= CONFIG.MIN_REPORTS
+          ? `${Math.round((ghostCount / outcomeVotes.length) * 100)}%`
+          : (outcomeVotes.length ? `${ghostCount}/${outcomeVotes.length}` : 'N/A');
 
         const kpis = [
-          ['Total Reports', total, state.dataState === 'sample' ? 'Sample demo entries' : 'Moderated anonymous reports', 'tile-cobalt'],
+          ['Total Reports', total, 'Moderated community reports', 'tile-cobalt'],
           ['Companies Tracked', companies.length, `${companies.filter((c) => !c.isEarly).length} with 3+ reports`, ''],
-          ['Paid in Full', isEarlyTotal ? 'Early' : `${paidPct}%`, `${paidFullCount} of ${nonGhosted.length} non-ghosted reports`, 'tile-emerald'],
-          ['Ghosted Rate', isEarlyTotal ? 'Early' : `${ghostPct}%`, `${ghostCount} of ${total} total reports`, 'tile-terracotta'],
+          ['Paid in Full', paidLabel, `${paidFullCount} of ${nonGhostedKnown.length} non-ghosted pay reports`, 'tile-emerald'],
+          ['Ghosted Rate', ghostLabel, `${ghostCount} of ${outcomeVotes.length} outcome reports`, 'tile-terracotta'],
         ];
         $('insightsKpiGrid').innerHTML = kpis.map(([l, v, n, cls]) => `
           <div class="editorial-tile ${cls} rounded-[22px] p-5 sm:p-6">
@@ -1738,23 +1790,30 @@
           </div>`).join('');
 
         const outcomes = {}, delays = {};
-        votes.forEach((v) => { outcomes[v.outcome] = (outcomes[v.outcome] || 0) + 1; delays[v.delayTimeline] = (delays[v.delayTimeline] || 0) + 1; });
-        $('insightsOutcomeChart').innerHTML = renderBarRows(outcomes, total, '#1A1A1D', isEarlyTotal);
-        $('insightsDelayChart').innerHTML = renderBarRows(delays, total, '#2563EB', isEarlyTotal);
+        let delayTotal = 0;
+        votes.forEach((v) => {
+          if (v.outcome) outcomes[v.outcome] = (outcomes[v.outcome] || 0) + 1;
+          const dLabel = normalizeDelayBucket(v);
+          if (dLabel) { delays[dLabel] = (delays[dLabel] || 0) + 1; delayTotal++; }
+        });
+        $('insightsOutcomeChart').innerHTML = renderBarRows(outcomes, outcomeVotes.length, '#1A1A1D');
+        $('insightsDelayChart').innerHTML = delayTotal > 0
+          ? renderBarRows(delays, delayTotal, '#2563EB')
+          : '<p class="text-sm text-[#71717A]">No non-ghosted payout timing reports yet (ghosting reports are excluded).</p>';
 
         const top = [...companies].sort((a, b) => b.total - a.total).slice(0, 8);
         $('insightsTopCompanies').innerHTML = top.map((c) => `
           <button type="button" data-ins-company="${escapeHTML(c.id)}" class="w-full py-3.5 px-2 -mx-2 rounded-xl hover:bg-[#F7F6F2] flex items-center justify-between gap-3 text-left transition">
             <div class="min-w-0">
               <p class="font-bold text-[15px] text-[#111113] truncate">${escapeHTML(c.name)}</p>
-              <p class="text-[12.5px] text-[#71717A] truncate">${escapeHTML(c.isEarly ? 'Early Data (< 3 reports)' : `${c.verdictLabel} · ${c.hasNonGhosted ? `${c.paidFullPct}% Paid` : `${c.ghostedPct}% Ghosted`}`)}</p>
+              <p class="text-[12.5px] text-[#71717A] truncate">${escapeHTML(c.isEarly ? 'Early Data (< 3 reports)' : (c.hasEnoughPayData ? `${c.verdictLabel} · ${c.paidFullPct}% Paid` : `${c.verdictLabel} · ${c.ghostedPct}% Ghosted`))}</p>
             </div>
             <span class="text-[13px] font-bold text-[#111113] tabular-nums shrink-0">${c.total} ${c.total === 1 ? 'report' : 'reports'} →</span>
           </button>`).join('');
         $('insightsTopCompanies').querySelectorAll('button[data-ins-company]').forEach((b) => b.addEventListener('click', () => openDossier(b.dataset.insCompany)));
       }
 
-      // 9. 2-STEP "DROP A RECEIPT" MODAL
+      // 9. 2-STEP "DROP A RECEIPT" MODAL (NO AUTO-FILLS, REAL SERVER CONFIRMATION)
       function renderPillGroup(id, items, key, onChange) {
         const el = $(id); if (!el) return;
         el.innerHTML = items.map((item) => `<button type="button" data-pill-val="${escapeHTML(item)}" class="modal-pill px-3.5 py-2 rounded-full text-[13px] font-semibold ${state.form[key] === item ? 'active' : ''}">${escapeHTML(item)}</button>`).join('');
@@ -1763,6 +1822,13 @@
           renderPillGroup(id, items, key, onChange);
           onChange?.(b.dataset.pillVal);
         }));
+      }
+
+      function setModalError(msg) {
+        const box = $('modalSubmitError');
+        if (!box) return;
+        if (!msg) { box.classList.add('hidden'); box.textContent = ''; }
+        else { box.textContent = msg; box.classList.remove('hidden'); }
       }
 
       function updateModalAccent() {
@@ -1787,7 +1853,8 @@
           acEl.classList.add('hidden'); acEl.innerHTML = '';
         } else {
           const exact = all.find((c) => normalizeKey(c.name) === normalizeKey(check.clean));
-          statusEl.textContent = exact ? `Adding to existing folder: ${exact.name} (${exact.total} ${exact.total === 1 ? 'receipt' : 'receipts'})` : `Creating new company folder: ${check.clean}`;
+          if (exact) state.form.company = exact.name;
+          statusEl.textContent = exact ? `Adding to existing folder: ${exact.name} (${exact.total} ${exact.total === 1 ? 'report' : 'reports'})` : `Creating new company folder: ${check.clean}`;
           statusEl.className = `mt-2 text-xs font-semibold ${exact ? 'text-[#047857]' : 'text-[#1D4ED8]'}`;
 
           const sugg = all.filter((c) => normalizeKey(c.name).includes(normalizeKey(check.clean)) && normalizeKey(c.name) !== normalizeKey(check.clean)).slice(0, 4);
@@ -1801,11 +1868,14 @@
       }
 
       function updateStep2Validation() {
-        $('modalSubmitBtn').disabled = !(state.form.promisedPay && state.form.actuallyPaid && state.form.delayTimeline && state.form.environment && !state.isSubmitting);
+        const isGhost = state.form.outcome.startsWith('Ghosted');
+        const payReady = isGhost ? true : (Boolean(state.form.actuallyPaid) && Boolean(state.form.delayTimeline));
+        $('modalSubmitBtn').disabled = !(state.form.promisedPay && payReady && state.form.environment && !state.isSubmitting);
       }
 
       function goToModalStep(step) {
         state.modalStep = step;
+        setModalError('');
         $('modalStep1').classList.toggle('hidden', step !== 1);
         $('modalStep2').classList.toggle('hidden', step !== 2);
         $('modalConfirmState').classList.toggle('hidden', step !== 3);
@@ -1814,18 +1884,26 @@
         if (step === 2) {
           $('modalStep2Summary').textContent = `${state.form.company} · ${state.form.roleCategory} · ${state.form.outcome}`;
           const isGhost = state.form.outcome.startsWith('Ghosted');
+
+          // Hide non-applicable payout & delay questions for ghosting; record cleanly as N/A (Ghosted)
+          $('modalPaidGroup').classList.toggle('hidden', isGhost);
+          $('modalDelayGroup').classList.toggle('hidden', isGhost);
+          $('step2GhostedNote').classList.toggle('hidden', !isGhost);
+          $('modalEnvLabel').textContent = isGhost ? '4. Interaction / Stage' : '6. Work Environment';
+
           if (isGhost) {
-            state.form.actuallyPaid ||= 'N/A (Ghosted)';
-            state.form.delayTimeline ||= 'On Time / N/A';
-            state.form.environment ||= 'Hiring Stage Only';
-            $('step2AutoHint').classList.remove('hidden');
+            state.form.actuallyPaid = 'N/A (Ghosted)';
+            state.form.delayTimeline = 'N/A (Ghosted)';
           } else {
             if (state.form.actuallyPaid === 'N/A (Ghosted)') state.form.actuallyPaid = '';
-            $('step2AutoHint').classList.add('hidden');
+            if (state.form.delayTimeline === 'N/A (Ghosted)') state.form.delayTimeline = '';
           }
+
           renderPillGroup('modalPayPills', OPTIONS.promisedPay, 'promisedPay', updateStep2Validation);
-          renderPillGroup('modalPaidPills', OPTIONS.actuallyPaid, 'actuallyPaid', updateStep2Validation);
-          renderPillGroup('modalDelayPills', OPTIONS.delayTimeline, 'delayTimeline', updateStep2Validation);
+          if (!isGhost) {
+            renderPillGroup('modalPaidPills', OPTIONS.actuallyPaid, 'actuallyPaid', updateStep2Validation);
+            renderPillGroup('modalDelayPills', OPTIONS.delayTimeline, 'delayTimeline', updateStep2Validation);
+          }
           renderPillGroup('modalEnvPills', OPTIONS.environment, 'environment', updateStep2Validation);
           updateStep2Validation();
         }
@@ -1835,6 +1913,7 @@
         state.voteStartTime = Date.now(); state.isSubmitting = false;
         state.form = { company: prefill || '', outcome: '', roleCategory: '', promisedPay: '', actuallyPaid: '', delayTimeline: '', environment: '' };
         $('modalCompanyInput').value = prefill || ''; $('modalHoneypot').value = '';
+        setModalError('');
         renderPillGroup('modalOutcomePills', OPTIONS.outcome, 'outcome', () => { updateModalAccent(); updateStep1Validation(); });
         renderPillGroup('modalRolePills', OPTIONS.roleCategory, 'roleCategory', updateStep1Validation);
         updateModalAccent(); updateStep1Validation(); goToModalStep(1);
@@ -1846,59 +1925,95 @@
 
       async function handleReceiptSubmit() {
         if (state.isSubmitting) return;
+        setModalError('');
+
         const honeypot = ($('modalHoneypot')?.value || '').trim();
         const check = validateCompanyName(state.form.company);
         if (!check.valid) { showToast(check.reason || 'Please enter a valid company name.'); goToModalStep(1); return; }
 
         const companyKey = normalizeKey(check.clean);
         const rate = checkRateLimit(companyKey);
-        if (!rate.allowed) { showToast(rate.message); return; }
+        if (!rate.allowed) { setModalError(rate.message); return; }
 
         state.isSubmitting = true;
         const btn = $('modalSubmitBtn'), origHtml = btn.innerHTML;
-        btn.disabled = true; btn.innerHTML = '<span>Securing &amp; Sending...</span>';
+        btn.disabled = true; btn.innerHTML = '<span>Confirming with server...</span>';
 
         const quarter = getCurrentQuarter(), ts = Date.now();
         const powNonce = await solveProofOfWork(check.clean, state.form.outcome, ts);
+        const isGhost = state.form.outcome.startsWith('Ghosted');
         const payload = {
-          company: check.clean, roleCategory: state.form.roleCategory, outcome: state.form.outcome, promisedPay: state.form.promisedPay,
-          actuallyPaid: state.form.actuallyPaid, delayTimeline: state.form.delayTimeline,
-          environment: state.form.environment, quarter, website: honeypot, ts, powNonce,
+          action: 'receipt',
+          submissionId: generateSubmissionId(),
+          company: state.form.company || check.clean,
+          roleCategory: state.form.roleCategory,
+          outcome: state.form.outcome,
+          promisedPay: state.form.promisedPay,
+          actuallyPaid: isGhost ? 'N/A (Ghosted)' : state.form.actuallyPaid,
+          delayTimeline: isGhost ? 'N/A (Ghosted)' : state.form.delayTimeline,
+          environment: state.form.environment,
+          quarter,
+          website: honeypot,
+          ts,
+          powNonce,
         };
 
-        let sent = false;
-        if (CONFIG.APPS_SCRIPT_URL?.startsWith('http')) {
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), 18000) : null;
+
+        try {
+          if (!CONFIG.APPS_SCRIPT_URL?.startsWith('http')) {
+            throw new Error('Backend URL is not configured.');
+          }
+
+          // CORS-readable simple POST (no mode:'no-cors') so we verify the server actually accepted it
+          const res = await fetch(CONFIG.APPS_SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            redirect: 'follow',
+            body: JSON.stringify(payload),
+            signal: controller?.signal,
+          });
+
+          if (!res.ok) throw new Error(`Server returned HTTP ${res.status}. Please try again.`);
+
+          let serverJson = null;
           try {
-            await fetch(CONFIG.APPS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
-            sent = true;
-          } catch {}
-        }
+            serverJson = await res.json();
+          } catch {
+            throw new Error('Server did not return a readable confirmation. Check Apps Script deployment.');
+          }
 
-        recordRateLimit(companyKey);
-        if (state.dataState === 'sample') {
-          state.localVotes.push({ company: check.clean, roleCategory: state.form.roleCategory, outcome: state.form.outcome, promisedPay: state.form.promisedPay, actuallyPaid: state.form.actuallyPaid, delayTimeline: state.form.delayTimeline, environment: state.form.environment, quarter });
-          saveLocalVotes(state.localVotes);
-          state.rawVotes = [...SAMPLE_VOTES, ...state.localVotes];
-          renderAll();
-        }
+          if (!serverJson || serverJson.status !== 'ok') {
+            throw new Error(serverJson?.message || 'Submission was rejected by the server.');
+          }
 
-        const sec = Math.max(4, Math.min(90, Math.round((Date.now() - state.voteStartTime) / 1000)));
-        const existsLive = aggregateCompanies(state.rawVotes).some((c) => c.id === companyKey);
-        state.lastSubmittedCompany = check.clean; state.lastSubmittedExistsLive = existsLive;
+          // Server confirmed! Record cooldown and show confirmation state
+          recordRateLimit(companyKey);
+          const sec = Math.max(4, Math.min(90, Math.round((Date.now() - state.voteStartTime) / 1000)));
+          const existsLive = aggregateCompanies(state.rawVotes).some((c) => c.id === companyKey);
+          state.lastSubmittedCompany = payload.company;
+          state.lastSubmittedExistsLive = existsLive;
 
-        if (state.isLiveMode || sent) {
-          $('confirmTimeLabel').textContent = `Submitted in ${sec} seconds · Pending Review`;
+          $('confirmTimeLabel').textContent = `Confirmed in ${sec} seconds · Pending Review`;
           $('confirmHeading').textContent = 'Sent for quick review.';
-          $('confirmSubtext').textContent = 'Your anonymous receipt is in our moderation queue and goes live once approved. Send Receipts to one friend who got ghosted.';
-          $('confirmOpenFolderBtn').innerHTML = existsLive ? `<span>Open ${escapeHTML(check.clean)}</span><span class="btn-arrow" aria-hidden="true">→</span>` : '<span>Back to Directory</span><span class="btn-arrow" aria-hidden="true">→</span>';
-        } else {
-          $('confirmTimeLabel').textContent = `Logged in ${sec} seconds · Demo Preview`;
-          $('confirmHeading').textContent = 'Receipt logged.';
-          $('confirmSubtext').textContent = 'Saved locally in Demo Mode. Send Receipts to one friend who got ghosted.';
-          $('confirmOpenFolderBtn').innerHTML = `<span>Open ${escapeHTML(check.clean)}</span><span class="btn-arrow" aria-hidden="true">→</span>`;
-        }
+          $('confirmSubtext').textContent = 'Server confirmed! Your anonymous receipt is in our moderation queue and goes live once approved.';
+          $('confirmOpenFolderBtn').innerHTML = existsLive
+            ? `<span>Open ${escapeHTML(payload.company)}</span><span class="btn-arrow" aria-hidden="true">→</span>`
+            : '<span>Back to Directory</span><span class="btn-arrow" aria-hidden="true">→</span>';
 
-        btn.innerHTML = origHtml; state.isSubmitting = false; goToModalStep(3);
+          goToModalStep(3);
+        } catch (err) {
+          const msg = err?.name === 'AbortError'
+            ? 'Server timed out before confirming. Your report may not have been saved — please retry.'
+            : (err?.message || 'Could not reach the server to confirm your submission.');
+          setModalError(msg);
+        } finally {
+          if (timer) clearTimeout(timer);
+          btn.innerHTML = origHtml;
+          state.isSubmitting = false;
+          updateStep2Validation();
+        }
       }
 
       // 10. SCROLL REVEALS & SCROLL-SPY
@@ -1935,9 +2050,9 @@
         $('brandHomeBtn').addEventListener('click', () => showHome({ scrollToTop: true, targetSection: 'directory' }));
         $('navTabDirectory').addEventListener('click', () => showHome({ scrollToTop: true, targetSection: 'directory' }));
         $('navTabHowItWorks').addEventListener('click', () => showHome({ targetSection: 'how-it-works' }));
-        $('navTabInsights').addEventListener('click', openInsights);
+        $('navTabInsights').addEventListener('click', () => openInsights(true));
         $('mobTabDirectory').addEventListener('click', () => showHome({ scrollToTop: true, targetSection: 'directory' }));
-        $('mobTabInsights').addEventListener('click', openInsights);
+        $('mobTabInsights').addEventListener('click', () => openInsights(true));
         $('navDropReceiptBtn').addEventListener('click', () => openReceiptModal());
 
         const searchInput = $('heroSearchInput'), clearBtn = $('clearSearchBtn'), slashHint = $('searchSlashHint');
@@ -1969,16 +2084,14 @@
           slashHint?.classList.remove('sm:hidden'); renderDirectory();
         });
         $('retryLoadBtn').addEventListener('click', loadData);
-        $('previewSampleBtn').addEventListener('click', enterSampleMode);
-        $('exitSampleBtn').addEventListener('click', loadData);
         $('receiptCalloutBtn')?.addEventListener('click', () => openReceiptModal());
-        $('footerInsightsBtn').addEventListener('click', openInsights);
+        $('footerInsightsBtn').addEventListener('click', () => openInsights(true));
         $('footerDropBtn').addEventListener('click', () => openReceiptModal());
         $('footerTermsBtn').addEventListener('click', () => openLegal('terms'));
         $('footerPrivacyBtn').addEventListener('click', () => openLegal('privacy'));
         $('footerMethodologyBtn').addEventListener('click', () => openLegal('methodology'));
         $('legalBackBtn').addEventListener('click', () => showHome({ restoreScroll: true }));
-        document.querySelectorAll('button[data-legal-tab]').forEach((b) => b.addEventListener('click', () => { state.legalTab = b.dataset.legalTab; renderLegalView(); }));
+        document.querySelectorAll('button[data-legal-tab]').forEach((b) => b.addEventListener('click', () => { state.legalTab = b.dataset.legalTab; setHashRoute(`#legal=${encodeURIComponent(state.legalTab)}`); renderLegalView(); }));
         $('dossierBackBtn').addEventListener('click', () => showHome({ restoreScroll: true }));
         $('insightsBackBtn').addEventListener('click', () => showHome({ restoreScroll: true }));
         $('insightsDropBtn').addEventListener('click', () => openReceiptModal());
@@ -1990,12 +2103,17 @@
         $('modalEditStep1Btn').addEventListener('click', () => goToModalStep(1));
         $('modalBackStep1Btn').addEventListener('click', () => goToModalStep(1));
         $('modalSubmitBtn').addEventListener('click', handleReceiptSubmit);
-        $('confirmShareBtn').addEventListener('click', () => copyToClipboard(`Check real company pay, ghosting, and culture scorecards on Receipts: ${window.location.href}`, 'Share link copied!'));
+        $('confirmShareBtn').addEventListener('click', () => {
+          const shareTarget = state.lastSubmittedExistsLive
+            ? getCompanyShareUrl(normalizeKey(state.lastSubmittedCompany))
+            : `${window.location.origin}${window.location.pathname}`;
+          copyToClipboard(`Check real company pay, ghosting, and culture scorecards on Receipts: ${shareTarget}`, 'Share link copied!');
+        });
         $('confirmOpenFolderBtn').addEventListener('click', () => {
           const key = normalizeKey(state.lastSubmittedCompany);
           const existsNow = aggregateCompanies(state.rawVotes).some((c) => c.id === key);
           closeReceiptModal();
-          if (existsNow && (!state.isLiveMode || state.lastSubmittedExistsLive)) openDossier(key);
+          if (existsNow && state.lastSubmittedExistsLive) openDossier(key);
           else showHome({ scrollToTop: false });
         });
 
@@ -2023,6 +2141,7 @@
             if (e.key === 'ArrowRight') $('dossierNextBtn')?.click();
           }
         });
+        window.addEventListener('hashchange', () => syncViewFromHash(true));
         window.addEventListener('scroll', handleScroll, { passive: true });
       }
 
