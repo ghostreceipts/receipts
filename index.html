@@ -1,0 +1,3314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Receipts — Real Company Pay, Ghosting &amp; Work Culture Scorecards</title>
+  <meta
+    name="description"
+    content="Search real company scorecards on stipends, salaries, hiring follow-through, and work culture before you apply. 100% anonymous, no login required."
+  />
+
+  <!-- Open Graph & Twitter Meta Tags -->
+  <meta property="og:title" content="Receipts — Real Company Pay, Ghosting & Work Culture Scorecards" />
+  <meta
+    property="og:description"
+    content="See who pays, ghosts, and respects your time. Your 15-second vote saves the next applicant weeks."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Receipts — Real Company Pay, Ghosting & Work Culture Scorecards" />
+  <meta
+    name="twitter:description"
+    content="Real company scorecards on pay reliability, ghosting, and work culture before you apply."
+  />
+
+  <!-- Google Fonts: Instrument Serif & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       RECEIPTS — PURE LIGHT EDITORIAL + SCULPTURAL GRAPHITE DESIGN SYSTEM
+    ========================================================================= */
+    :root {
+      --bg-canvas: #F7F6F2;
+      --bg-parchment: #F1EFE9;
+      --grid-line: rgba(17, 17, 19, 0.035);
+      --surface-white: #FFFFFF;
+      --graphite: #1A1A1D;
+      --graphite-deep: #111113;
+      --obsidian: #141417;
+      --ink-primary: #111113;
+      --ink-secondary: #52525B;
+      --ink-muted: #71717A;
+      --border-hairline: rgba(17, 17, 19, 0.085);
+      --border-medium: rgba(17, 17, 19, 0.12);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Architectural 28px Studio Graph-Grid */
+    .studio-grid {
+      background-color: var(--bg-canvas);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-position: top center;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Frosted Sticky Top Navbar (76px) */
+    .sticky-navbar {
+      height: 76px;
+      background-color: rgba(247, 246, 242, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    /* Sculptural Matte Graphite CTA Button */
+    .btn-graphite {
+      background: linear-gradient(180deg, #27272B 0%, #1A1A1D 100%);
+      color: #FFFFFF;
+      box-shadow:
+        0 10px 22px -8px rgba(17, 17, 19, 0.35),
+        0 2px 5px rgba(17, 17, 19, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, filter 180ms ease;
+    }
+
+    .btn-graphite:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+      box-shadow:
+        0 16px 32px -8px rgba(17, 17, 19, 0.44),
+        0 4px 10px rgba(17, 17, 19, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-graphite:active {
+      transform: translateY(0) scale(0.982);
+    }
+
+    .btn-arrow {
+      display: inline-block;
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    button:hover .btn-arrow {
+      transform: translateX(3px);
+    }
+
+    /* Hero Search Bar — Spotlight Aura + Studio Elevation */
+    .hero-search-aura {
+      position: relative;
+    }
+
+    .hero-search-aura::before {
+      content: '';
+      position: absolute;
+      inset: -20px -28px;
+      border-radius: 44px;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(234, 88, 12, 0.095) 0%,
+        rgba(37, 99, 235, 0.07) 44%,
+        transparent 72%
+      );
+      filter: blur(24px);
+      pointer-events: none;
+      z-index: 0;
+      animation: auraBreath 7s ease-in-out infinite;
+    }
+
+    .hero-search-capsule {
+      position: relative;
+      z-index: 2;
+      height: 72px;
+      border-radius: 22px;
+      background: #FFFFFF;
+      border: 1.5px solid rgba(17, 17, 19, 0.11);
+      box-shadow:
+        0 24px 56px -14px rgba(17, 17, 19, 0.14),
+        0 6px 16px -4px rgba(17, 17, 19, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 240ms ease;
+    }
+
+    .hero-search-capsule:hover {
+      border-color: rgba(17, 17, 19, 0.22);
+      transform: translateY(-1px);
+      box-shadow:
+        0 28px 62px -14px rgba(17, 17, 19, 0.17),
+        0 8px 20px -4px rgba(17, 17, 19, 0.07);
+    }
+
+    .hero-search-capsule:focus-within {
+      border-color: #1A1A1D;
+      transform: translateY(-1px);
+      box-shadow:
+        0 30px 66px -14px rgba(17, 17, 19, 0.2),
+        0 0 0 4px rgba(26, 26, 29, 0.08);
+    }
+
+    /* Substantial Filter Menu Bar */
+    .filter-menu-bar {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(17, 17, 19, 0.085);
+      border-radius: 18px;
+      padding: 7px;
+      box-shadow:
+        0 10px 26px -10px rgba(17, 17, 19, 0.08),
+        0 2px 6px rgba(17, 17, 19, 0.03),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    /* =========================================================================
+       SCULPTURAL TACTILE FOLDER CARDS (MATTE GRAPHITE POCKET ON ALABASTER)
+    ========================================================================= */
+    .folder-frame {
+      border-radius: 26px;
+      background: linear-gradient(180deg, #222226 0%, #111113 100%);
+      padding: 2px;
+      box-shadow:
+        0 2px 4px rgba(17, 17, 19, 0.06),
+        0 14px 28px -10px rgba(17, 17, 19, 0.2),
+        0 26px 48px -18px rgba(17, 17, 19, 0.16);
+      transition:
+        transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      will-change: transform;
+    }
+
+    .folder-frame:hover,
+    .folder-frame:focus-visible {
+      transform: translateY(-7px) scale(1.01);
+      box-shadow:
+        0 6px 14px -2px rgba(17, 17, 19, 0.1),
+        0 24px 44px -12px rgba(17, 17, 19, 0.3),
+        0 38px 68px -20px rgba(17, 17, 19, 0.22);
+      outline: none;
+    }
+
+    .folder-frame:active {
+      transform: translateY(-2px) scale(0.992);
+    }
+
+    .folder-inner {
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      height: 268px;
+      background: #1B1B1E;
+    }
+
+    /* Subtle Specular Light Sweep on Card Hover */
+    .folder-inner::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      background: linear-gradient(
+        120deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.14) 48%,
+        transparent 74%
+      );
+      transform: translateX(-125%);
+      transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 12;
+    }
+
+    .folder-frame:hover .folder-inner::after {
+      transform: translateX(125%);
+    }
+
+    /* Top 42%+ Atmospheric Non-Repeating Gradient Window */
+    .folder-glow {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 55%;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: filter 320ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .folder-frame:hover .folder-glow {
+      filter: saturate(1.14) brightness(1.05);
+      transform: scale(1.03);
+    }
+
+    .folder-glow::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 50%);
+      pointer-events: none;
+    }
+
+    /* 3 Fanned Crisp White Peeking Receipt Sheets */
+    .receipt-sheet {
+      position: absolute;
+      background: #FFFFFF;
+      border-radius: 9px;
+      box-shadow:
+        0 8px 18px rgba(0, 0, 0, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+      padding: 10px 10px 0 10px;
+      transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms ease;
+      pointer-events: none;
+    }
+
+    .receipt-sheet-1 {
+      width: 44%;
+      height: 92px;
+      left: 10%;
+      top: 46px;
+      transform: rotate(-7deg);
+      z-index: 2;
+      transition-delay: 20ms;
+    }
+
+    .receipt-sheet-2 {
+      width: 46%;
+      height: 96px;
+      left: 28%;
+      top: 38px;
+      transform: rotate(-1deg);
+      z-index: 3;
+      transition-delay: 0ms;
+    }
+
+    .receipt-sheet-3 {
+      width: 42%;
+      height: 90px;
+      right: 9%;
+      top: 50px;
+      transform: rotate(6.5deg);
+      z-index: 2;
+      transition-delay: 40ms;
+    }
+
+    .folder-frame:hover .receipt-sheet-1 {
+      transform: translateY(-11px) rotate(-11deg);
+      box-shadow: 0 14px 24px rgba(0, 0, 0, 0.28);
+    }
+    .folder-frame:hover .receipt-sheet-2 {
+      transform: translateY(-14px) rotate(-1.5deg);
+      box-shadow: 0 16px 26px rgba(0, 0, 0, 0.3);
+    }
+    .folder-frame:hover .receipt-sheet-3 {
+      transform: translateY(-10px) rotate(10.5deg);
+      box-shadow: 0 14px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .sheet-line {
+      height: 3.5px;
+      border-radius: 999px;
+      background: #E4E4E7;
+      margin-bottom: 6px;
+    }
+
+    /* Frosted Status Badge on Folder Header */
+    .folder-status-badge {
+      background: rgba(17, 17, 19, 0.48);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease;
+    }
+
+    .folder-frame:hover .folder-status-badge {
+      transform: translateY(-1px);
+      background: rgba(17, 17, 19, 0.62);
+    }
+
+    /* Lower Sculpted Matte Graphite Pocket */
+    .folder-pocket {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 64%;
+      z-index: 5;
+    }
+
+    /* Add Company Symmetrical Card */
+    .add-folder-card {
+      height: 272px;
+      border-radius: 26px;
+      border: 2px dashed rgba(17, 17, 19, 0.16);
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow:
+        0 8px 20px -10px rgba(17, 17, 19, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      transition:
+        border-color 220ms ease,
+        background-color 220ms ease,
+        transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .add-folder-card:hover {
+      border-color: #1A1A1D;
+      border-style: solid;
+      background: #FFFFFF;
+      transform: translateY(-6px);
+      box-shadow:
+        0 22px 44px -14px rgba(17, 17, 19, 0.15),
+        0 6px 14px -4px rgba(17, 17, 19, 0.06);
+    }
+
+    .add-folder-card .add-plus-badge {
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
+    }
+
+    .add-folder-card:hover .add-plus-badge {
+      transform: scale(1.1) rotate(90deg);
+      box-shadow: 0 12px 24px -6px rgba(17, 17, 19, 0.32);
+    }
+
+    /* Elevated Editorial Surface Tiles (Trust Cards, Insights KPIs, Panels) */
+    .editorial-tile {
+      background: #FFFFFF;
+      border: 1px solid rgba(17, 17, 19, 0.08);
+      box-shadow:
+        0 2px 4px rgba(17, 17, 19, 0.03),
+        0 12px 28px -12px rgba(17, 17, 19, 0.09),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transition:
+        transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 220ms ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .editorial-tile:hover {
+      transform: translateY(-5px);
+      border-color: rgba(17, 17, 19, 0.15);
+      box-shadow:
+        0 4px 10px -2px rgba(17, 17, 19, 0.05),
+        0 22px 44px -14px rgba(17, 17, 19, 0.14),
+        0 2px 0 rgba(255, 255, 255, 0.95) inset;
+    }
+
+    .editorial-tile::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 24px;
+      right: 24px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, rgba(17, 17, 19, 0.14), transparent);
+      opacity: 0;
+      transition: opacity 260ms ease;
+      pointer-events: none;
+    }
+
+    .editorial-tile:hover::before {
+      opacity: 1;
+    }
+
+    /* Visual Contrast for "15-second" & "weeks" */
+    .em-contrast {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.2em;
+      letter-spacing: -0.01em;
+    }
+
+    /* Refined Light Frosted Editorial Pop-up Card */
+    .fifteen-popup {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(22px) saturate(1.4);
+      -webkit-backdrop-filter: blur(22px) saturate(1.4);
+      border: 1px solid rgba(17, 17, 19, 0.1);
+      box-shadow:
+        0 28px 64px -14px rgba(17, 17, 19, 0.2),
+        0 10px 24px -8px rgba(17, 17, 19, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transition:
+        opacity 320ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 380ms cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 260ms ease;
+      overflow: hidden;
+    }
+
+    .fifteen-popup:hover {
+      box-shadow:
+        0 32px 72px -14px rgba(17, 17, 19, 0.24),
+        0 12px 28px -8px rgba(17, 17, 19, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    .fifteen-popup-accent {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #047857 0%, #10B981 42%, #2563EB 100%);
+      opacity: 0.9;
+    }
+
+    .pulse-dot {
+      animation: dotPulse 2.2s ease-in-out infinite;
+    }
+
+    /* Editorial Dossier Hardcover */
+    .dossier-hardcover {
+      width: 248px;
+      height: 334px;
+      border-radius: 10px 20px 20px 10px;
+      position: relative;
+      overflow: hidden;
+      background: #161619;
+      box-shadow:
+        -12px 26px 50px -12px rgba(17, 17, 19, 0.34),
+        0 6px 16px -4px rgba(17, 17, 19, 0.18),
+        inset 1px 0 0 rgba(255, 255, 255, 0.16);
+      transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 340ms ease;
+    }
+
+    .dossier-hardcover:hover {
+      transform: translateY(-5px) rotate(-0.8deg);
+      box-shadow:
+        -16px 34px 60px -12px rgba(17, 17, 19, 0.4),
+        0 10px 22px -6px rgba(17, 17, 19, 0.22),
+        inset 1px 0 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .dossier-hardcover::before {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 14px;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.18) 0%,
+        rgba(255, 255, 255, 0.04) 40%,
+        rgba(0, 0, 0, 0.28) 70%,
+        rgba(255, 255, 255, 0.06) 100%
+      );
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* Light-Harmonized 2-Step Modal */
+    .modal-overlay {
+      background: rgba(17, 17, 19, 0.45);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .modal-card {
+      background: #FFFFFF;
+      border-radius: 28px;
+      border: 1px solid rgba(17, 17, 19, 0.08);
+      box-shadow:
+        0 34px 80px -14px rgba(17, 17, 19, 0.3),
+        0 8px 24px -6px rgba(17, 17, 19, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .modal-pill {
+      background: #F7F6F2;
+      border: 1px solid rgba(17, 17, 19, 0.1);
+      color: #3F3F46;
+      transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease, border-color 150ms ease, box-shadow 180ms ease, color 150ms ease;
+    }
+
+    .modal-pill:hover {
+      border-color: #1A1A1D;
+      color: #111113;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px -4px rgba(17, 17, 19, 0.14);
+    }
+
+    .modal-pill:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    .modal-pill.active {
+      background: #1A1A1D;
+      border-color: #1A1A1D;
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px -4px rgba(17, 17, 19, 0.28);
+    }
+
+    .poll-bar-fill {
+      transition: width 540ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Staggered Card Entrance Animation */
+    .card-stagger {
+      opacity: 0;
+      animation: cardEnter 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: calc(var(--i, 0) * 45ms);
+    }
+
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes auraBreath {
+      0%, 100% { opacity: 0.78; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.03); }
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .view-enter { animation: fadeUp 260ms cubic-bezier(0.16, 1, 0.3, 1); }
+
+    @keyframes checkPop {
+      0% { transform: scale(0.7); opacity: 0; }
+      65% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .check-pop { animation: checkPop 340ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .card-stagger { opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- =========================================================================
+       1. SUBSTANTIAL, WELL-DEFINED STICKY TOP NAVIGATION BAR (76px)
+  ========================================================================== -->
+  <header id="mainTopBar" class="sticky-navbar sticky top-0 z-40 w-full">
+    <div class="max-w-[1180px] mx-auto px-4 sm:px-6 h-full flex items-center justify-between gap-3">
+      <!-- Left: Crisp Geometric Receipts Icon Badge + Wordmark -->
+      <button
+        id="brandHomeBtn"
+        type="button"
+        class="flex items-center gap-3 text-left group focus:outline-none shrink-0"
+        aria-label="Receipts Home"
+      >
+        <span class="w-[34px] h-[34px] rounded-[10px] bg-[#1A1A1D] text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+          <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 11.5l1.75 1.75L14.75 9.5" />
+          </svg>
+        </span>
+        <span class="font-sans font-bold text-[20px] leading-none tracking-[-0.02em] text-[#111113]">
+          Receipts
+        </span>
+      </button>
+
+      <!-- Center: Well-Defined Navigation Pill Container -->
+      <nav
+        class="hidden md:inline-flex items-center bg-white border border-black/[0.08] rounded-full p-[5px] shadow-[0_4px_14px_rgba(17,17,19,0.04)]"
+        aria-label="Primary navigation"
+      >
+        <button
+          id="navTabDirectory"
+          type="button"
+          class="px-[20px] py-[10px] rounded-full text-[14px] font-semibold transition"
+        >
+          Directory
+        </button>
+        <button
+          id="navTabHowItWorks"
+          type="button"
+          class="px-[20px] py-[10px] rounded-full text-[14px] font-semibold transition"
+        >
+          How It Works
+        </button>
+        <button
+          id="navTabInsights"
+          type="button"
+          class="px-[20px] py-[10px] rounded-full text-[14px] font-semibold transition"
+        >
+          Insights
+        </button>
+      </nav>
+
+      <!-- Mobile Compact Nav Switcher -->
+      <nav
+        class="inline-flex md:hidden items-center bg-white border border-black/[0.08] rounded-full p-1"
+        aria-label="Mobile navigation"
+      >
+        <button
+          id="mobTabDirectory"
+          type="button"
+          class="px-3 py-1.5 rounded-full text-xs font-semibold transition"
+        >
+          Directory
+        </button>
+        <button
+          id="mobTabInsights"
+          type="button"
+          class="px-3 py-1.5 rounded-full text-xs font-semibold transition"
+        >
+          Insights
+        </button>
+      </nav>
+
+      <!-- Right: Prominent Primary CTA Button -->
+      <button
+        id="navDropReceiptBtn"
+        type="button"
+        class="btn-graphite px-4 sm:px-[22px] py-2.5 sm:py-[12px] rounded-full text-xs sm:text-[14px] font-semibold whitespace-nowrap shrink-0"
+      >
+        + Drop a Receipt
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       VIEW 1: HOMEPAGE / DIRECTORY
+  ========================================================================== -->
+  <div id="homeView" class="studio-grid min-h-screen flex flex-col">
+    <main class="flex-1">
+
+      <!-- =====================================================================
+           2. HERO SECTION — COMMANDING TAGLINE & HIGHLIGHTED SEARCH BAR
+      ====================================================================== -->
+      <section class="max-w-[1180px] mx-auto px-6 pt-[64px] sm:pt-[76px] pb-[56px] sm:pb-[68px] flex flex-col items-center">
+        <!-- Oversized High-Impact SEO H1 -->
+        <h1
+          class="font-serif text-center text-[#111113] max-w-4xl"
+          style="font-size: clamp(3.25rem, 6.2vw, 5.2rem); line-height: 1.03; letter-spacing: -0.03em;"
+        >
+          See who pays, ghosts, and <em class="italic">respects your time.</em>
+        </h1>
+
+        <!-- Concise 1-Line Subtitle -->
+        <p class="mt-5 text-center text-[16px] sm:text-[18px] text-[#52525B] max-w-[580px] leading-relaxed">
+          Search real company scorecards on stipends, salaries, hiring follow-through, and work culture before you apply.
+        </p>
+
+        <!-- HIGHLIGHTED HERO SEARCH BAR (UNMISTAKABLE CENTERPIECE USP) -->
+        <div class="w-full max-w-[740px] mt-[38px] hero-search-aura z-30">
+          <div class="hero-search-capsule pl-5 sm:pl-6 pr-2.5 flex items-center gap-3">
+            <!-- Left 22px Search Icon -->
+            <svg class="w-[22px] h-[22px] text-[#71717A] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" />
+            </svg>
+
+            <!-- Center Large Crisp Input -->
+            <input
+              id="heroSearchInput"
+              type="text"
+              autocomplete="off"
+              placeholder="Search any company before you apply..."
+              class="w-full bg-transparent text-[15.5px] sm:text-[17px] font-medium text-[#111113] placeholder:text-[#8E8E93] focus:outline-none py-2"
+            />
+
+            <!-- Clear Button (when typing) -->
+            <button
+              id="clearSearchBtn"
+              type="button"
+              class="hidden w-8 h-8 rounded-full bg-[#F4F3EE] hover:bg-[#E7E5DE] text-[#52525B] items-center justify-center text-base shrink-0 transition"
+              aria-label="Clear search"
+            >
+              ×
+            </button>
+
+            <!-- Subtle "/" Keyboard Shortcut Keycap -->
+            <kbd
+              id="searchSlashHint"
+              class="hidden sm:inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#F7F6F2] border border-black/[0.1] text-[12px] font-bold text-[#71717A] shrink-0 select-none"
+              title="Press / to search"
+            >
+              /
+            </kbd>
+
+            <!-- Matte-Graphite Search Button -->
+            <button
+              id="heroSearchSubmitBtn"
+              type="button"
+              class="btn-graphite h-[50px] px-5 sm:px-6 rounded-[14px] text-sm font-semibold shrink-0"
+            >
+              Search
+            </button>
+          </div>
+
+          <!-- Instant Live-Search Dropdown -->
+          <div
+            id="searchDropdown"
+            class="hidden absolute left-0 right-0 top-[calc(100%+12px)] bg-white border border-black/[0.09] rounded-[22px] p-2.5 z-50 max-h-[340px] overflow-y-auto shadow-[0_24px_56px_-12px_rgba(17,17,19,0.18)]"
+            role="listbox"
+            aria-label="Matching companies"
+          ></div>
+        </div>
+
+        <!-- Quiet Single-Place Credibility Strip -->
+        <div class="mt-[22px] flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[13.5px] font-medium text-[#71717A]">
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-[#059669] shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>Real people, zero PR</span>
+          </span>
+          <span class="hidden sm:inline text-black/20" aria-hidden="true">•</span>
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-[#2563EB] shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 4h18l-7 8v6l-4 2v-8L3 4z" />
+            </svg>
+            <span>Filtered data, no rants</span>
+          </span>
+          <span class="hidden sm:inline text-black/20" aria-hidden="true">•</span>
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-[#EA580C] shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 4.5-3 8.2-7 9-4-.8-7-4.5-7-9V7l7-4z" />
+            </svg>
+            <span>100% anonymous · No login</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           3. SECTION 2 — COMPANY FOLDERS DIRECTORY
+      ====================================================================== -->
+      <section id="directorySection" class="max-w-[1180px] mx-auto px-6 pt-[40px] pb-[80px]">
+        <!-- Section Header Row -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div class="flex flex-wrap items-center gap-3">
+            <h2 class="font-serif text-[36px] leading-none tracking-[-0.02em] text-[#111113]">
+              Company Scorecards
+            </h2>
+            <span id="directorySummaryBadge" class="text-[13.5px] font-medium text-[#71717A] tabular-nums">
+              8 companies · 60 receipts
+            </span>
+
+            <!-- Unobtrusive Sample Data Pill + Reset Popover (Demo Mode Only) -->
+            <div class="relative">
+              <button
+                id="sampleDataBtn"
+                type="button"
+                class="hidden items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-black/[0.09] text-[12px] font-semibold text-[#52525B] hover:text-[#111113] transition shadow-xs"
+                aria-expanded="false"
+                aria-controls="sampleDataPopover"
+              >
+                <span class="w-1.5 h-1.5 rounded-full bg-[#EA580C]"></span>
+                <span>Sample Data</span>
+              </button>
+
+              <div
+                id="sampleDataPopover"
+                class="hidden absolute left-0 top-9 w-72 bg-white border border-black/[0.1] rounded-2xl p-4 z-50 shadow-[0_20px_44px_-12px_rgba(17,17,19,0.2)]"
+                role="dialog"
+                aria-label="Sample data info"
+              >
+                <p class="text-xs font-bold text-[#111113] mb-1">Interactive Demo Mode</p>
+                <p class="text-[12px] text-[#52525B] leading-relaxed mb-3">
+                  8 seeded company folders (60 votes) are loaded locally so you can test searching, voting, and creating new folders.
+                </p>
+                <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-black/[0.07]">
+                  <button
+                    id="resetDemoBtn"
+                    type="button"
+                    class="text-xs font-semibold text-[#BE123C] hover:underline"
+                  >
+                    Reset Sample Data
+                  </button>
+                  <button
+                    id="closeSamplePopoverBtn"
+                    type="button"
+                    class="px-3 py-1 rounded-full bg-[#F7F6F2] text-xs font-semibold text-[#111113]"
+                  >
+                    Done
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Defined Sort Selector Pill (44px height) -->
+          <div class="inline-flex items-center gap-2 h-[44px] px-4 rounded-[14px] bg-white border border-black/[0.09] shadow-[0_4px_12px_rgba(17,17,19,0.03)] self-start sm:self-auto">
+            <label for="sortSelect" class="text-[13px] font-medium text-[#71717A]">Sort:</label>
+            <select
+              id="sortSelect"
+              class="bg-transparent text-[13.5px] font-semibold text-[#111113] focus:outline-none cursor-pointer pr-1"
+            >
+              <option value="most_reports">Most Reports</option>
+              <option value="highest_paid">Highest Paid %</option>
+              <option value="most_ghosting">Most Ghosting</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- SUBSTANTIAL, WELL-DEFINED FILTER MENU BAR -->
+        <div class="overflow-x-auto no-scrollbar mb-[34px]">
+          <div
+            id="directoryFilterBar"
+            class="filter-menu-bar inline-flex items-center gap-1.5 min-w-max"
+            role="tablist"
+            aria-label="Filter company scorecards"
+          ></div>
+        </div>
+
+        <!-- Live CSV Loading & Error States -->
+        <div id="loadingState" class="hidden py-16 text-center">
+          <div class="inline-block w-6 h-6 border-2 border-[#1A1A1D] border-t-transparent rounded-full animate-spin mb-3"></div>
+          <p class="text-xs font-medium text-[#52525B]">Loading live company folders…</p>
+        </div>
+
+        <div id="errorState" class="hidden bg-white border border-black/[0.08] py-12 px-6 text-center rounded-[24px]">
+          <p class="font-bold text-base text-[#111113] mb-1">Couldn’t load live Google Sheet</p>
+          <p class="text-xs text-[#52525B] mb-4">Check that your sheet tab is published to the web as CSV.</p>
+          <button id="retryFetchBtn" type="button" class="btn-graphite px-5 py-2.5 rounded-full text-xs font-semibold">
+            Retry
+          </button>
+        </div>
+
+        <!-- 3-COLUMN GRID OF TACTILE FOLDER CARDS -->
+        <div id="folderGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[26px]" aria-live="polite"></div>
+
+        <!-- Empty Search State (Point 1: Zero-Result Search State) -->
+        <div id="emptyState" class="hidden bg-white border border-black/[0.08] rounded-[26px] p-10 sm:p-12 text-center shadow-sm max-w-2xl mx-auto">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7F6F2] border border-black/[0.08] text-[11.5px] font-bold text-[#52525B] mb-4">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+            5 taps · 0 typing
+          </span>
+          <p id="emptyStateSub" class="text-[14.5px] font-medium text-[#52525B] mb-2">
+            No receipts found yet. Worked or interviewed there?
+          </p>
+          <h3 id="emptyStateTitle" class="font-sans font-bold text-[24px] sm:text-[28px] leading-snug tracking-[-0.02em] text-[#111113] mb-6">
+            Your <em class="em-contrast">15-second</em> vote saves the next applicant <em class="em-contrast">weeks</em>.
+          </h3>
+          <button
+            id="emptyStateAddBtn"
+            type="button"
+            class="btn-graphite px-6 py-3 rounded-full text-sm font-semibold"
+          >
+            + Start this folder
+          </button>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           4. SECTION 3 — HOW IT WORKS & WHY TRUST RECEIPTS
+      ====================================================================== -->
+      <section id="how-it-works" class="max-w-[1180px] mx-auto px-6 pb-[96px]">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <h2 class="font-serif text-[36px] sm:text-[46px] leading-[1.06] tracking-[-0.02em] text-[#111113]">
+            Built for honesty, engineered for safety.
+          </h2>
+          <p class="mt-3 text-[15.5px] text-[#52525B]">
+            Every design choice protects applicants while keeping company scorecards clean and trustworthy.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="editorial-tile rounded-[24px] p-[32px] group">
+            <span class="inline-block text-[12px] font-bold tracking-[0.08em] uppercase text-[#047857] bg-[#ECFDF5] px-3 py-1 rounded-full mb-5 transition-transform duration-200 group-hover:scale-[1.03]">
+              01 · Structured Tap-Only Data
+            </span>
+            <h3 class="font-bold text-[19px] text-[#111113] mb-2.5 leading-snug">
+              Signals over emotional essays
+            </h3>
+            <p class="text-[14.5px] text-[#52525B] leading-relaxed">
+              Five standardized pills replace long rants, preventing fake review spam and keeping every company scorecard scannable in 3 seconds.
+            </p>
+          </div>
+
+          <div class="editorial-tile rounded-[24px] p-[32px] group">
+            <span class="inline-block text-[12px] font-bold tracking-[0.08em] uppercase text-[#1D4ED8] bg-[#EFF6FF] px-3 py-1 rounded-full mb-5 transition-transform duration-200 group-hover:scale-[1.03]">
+              02 · Small-Team Anonymity
+            </span>
+            <h3 class="font-bold text-[19px] text-[#111113] mb-2.5 leading-snug">
+              Impossible to trace back to you
+            </h3>
+            <p class="text-[14.5px] text-[#52525B] leading-relaxed">
+              We intentionally omit exact roles, logins, and exact submission dates (showing quarters like Q4 2026 only) so nobody can single you out.
+            </p>
+          </div>
+
+          <div class="editorial-tile rounded-[24px] p-[32px] group">
+            <span class="inline-block text-[12px] font-bold tracking-[0.08em] uppercase text-[#9A3412] bg-[#FFF7ED] px-3 py-1 rounded-full mb-5 transition-transform duration-200 group-hover:scale-[1.03]">
+              03 · Instant New Folders
+            </span>
+            <h3 class="font-bold text-[19px] text-[#111113] mb-2.5 leading-snug">
+              Every company goes live on the spot
+            </h3>
+            <p class="text-[14.5px] text-[#52525B] leading-relaxed">
+              Every company gets aggregated percentages automatically. Searching a company not listed yet? Log the first vote and its folder is created instantly.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =======================================================================
+         6. CLEAN EDITORIAL FOOTER
+    ======================================================================== -->
+    <footer class="w-full border-t border-black/[0.08] bg-[#F7F6F2]">
+      <div class="max-w-[1180px] mx-auto px-6 py-[48px] pb-[64px] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="max-w-lg">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-6 h-6 rounded-[7px] bg-[#1A1A1D] text-white flex items-center justify-center text-[11px] font-bold">
+              R
+            </span>
+            <span class="font-bold text-[16px] tracking-[-0.02em] text-[#111113]">Receipts</span>
+          </div>
+          <p class="text-[13px] text-[#71717A] leading-relaxed">
+            All entries reflect anonymous, aggregated self-reported experiences shared for informational purposes.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6 text-[13.5px] font-semibold text-[#52525B]">
+          <button id="footerDirectoryBtn" type="button" class="hover:text-[#111113] transition">Directory</button>
+          <button id="footerInsightsBtn" type="button" class="hover:text-[#111113] transition">Insights</button>
+          <button id="footerDropBtn" type="button" class="hover:text-[#111113] transition">Drop a Receipt</button>
+          <button id="footerReviewBtn" type="button" class="hover:text-[#111113] transition">Request Review</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================================
+       VIEW 2: EDITORIAL COMPANY DOSSIER VIEW (PURE IN-MEMORY STATE)
+  ========================================================================== -->
+  <section id="dossierView" class="hidden min-h-screen bg-[#F1EFE9] view-enter">
+    <!-- Calm Dossier Top Bar -->
+    <div class="max-w-[1000px] mx-auto px-5 sm:px-8 pt-6 pb-4 flex items-center justify-between gap-3">
+      <button
+        id="dossierBackBtn"
+        type="button"
+        class="inline-flex items-center gap-2 bg-white border border-black/[0.09] rounded-full px-4 py-2.5 text-[13.5px] font-semibold text-[#111113] shadow-xs hover:-translate-y-0.5 transition"
+      >
+        <span aria-hidden="true">←</span>
+        <span>Back to Directory</span>
+      </button>
+
+      <div class="flex items-center gap-2.5">
+        <div class="inline-flex items-center bg-white border border-black/[0.09] rounded-full p-1 shadow-xs">
+          <button
+            id="dossierPrevBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-full text-xs font-semibold text-[#111113] hover:bg-[#F7F6F2] transition"
+            title="Previous company (←)"
+          >
+            ‹ Prev
+          </button>
+          <span class="w-px h-4 bg-black/[0.08]"></span>
+          <button
+            id="dossierNextBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-full text-xs font-semibold text-[#111113] hover:bg-[#F7F6F2] transition"
+            title="Next company (→)"
+          >
+            Next ›
+          </button>
+        </div>
+
+        <button
+          id="dossierShareBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 bg-white border border-black/[0.09] rounded-full px-4 py-2.5 text-xs font-semibold text-[#111113] hover:bg-[#F7F6F2] transition shadow-xs"
+        >
+          <svg class="w-3.5 h-3.5 text-[#52525B]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+          </svg>
+          <span>Share</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="dossierContent" class="pb-16"></div>
+  </section>
+
+  <!-- =========================================================================
+       VIEW 3: INSIGHTS VIEW (SCREENSHOT-READY FOR REELS & LINKEDIN)
+  ========================================================================== -->
+  <section id="insightsView" class="hidden studio-grid min-h-screen py-10 px-6 view-enter">
+    <div class="max-w-[1060px] mx-auto">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+        <button
+          id="insightsBackBtn"
+          type="button"
+          class="inline-flex items-center gap-2 bg-white border border-black/[0.09] rounded-full px-4 py-2.5 text-[13.5px] font-semibold text-[#111113] shadow-xs hover:-translate-y-0.5 transition"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Back to Directory</span>
+        </button>
+
+        <button
+          id="insightsDropBtn"
+          type="button"
+          class="btn-graphite px-5 py-2.5 rounded-full text-[13.5px] font-semibold"
+        >
+          + Drop a Receipt
+        </button>
+      </div>
+
+      <div class="mb-8">
+        <h1 class="font-serif text-[42px] sm:text-[52px] leading-none tracking-[-0.02em] text-[#111113]">
+          Market Insights
+        </h1>
+        <p id="insightsSubline" class="mt-2 text-[15px] text-[#52525B]">
+          Live aggregate snapshot across all filed receipts.
+        </p>
+      </div>
+
+      <!-- 4 Crisp KPI Cards -->
+      <div id="insightsKpiGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8"></div>
+
+      <!-- Visual Outcome & Environment Distribution Bars -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="editorial-tile rounded-[24px] p-7">
+          <h2 class="text-xs font-bold uppercase tracking-[0.09em] text-[#71717A] mb-5">
+            Outcome Distribution
+          </h2>
+          <div id="insightsOutcomeBars" class="space-y-4"></div>
+        </div>
+
+        <div class="editorial-tile rounded-[24px] p-7">
+          <h2 class="text-xs font-bold uppercase tracking-[0.09em] text-[#71717A] mb-5">
+            Work Environment Distribution
+          </h2>
+          <div id="insightsEnvBars" class="space-y-4"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       2-STEP "DROP A RECEIPT" MODAL (LIGHT-HARMONIZED & EFFORTLESS)
+  ========================================================================== -->
+  <div
+    id="receiptModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="receiptModalTitle"
+  >
+    <div class="modal-card w-full max-w-[540px] view-enter">
+      <!-- Dynamic Top Accent Bar -->
+      <div id="modalAccentBar" class="h-1.5 w-full transition-all duration-300" style="background: linear-gradient(90deg, #047857, #10B981);"></div>
+
+      <!-- Header -->
+      <div class="px-6 pt-6 pb-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <h2 id="receiptModalTitle" class="font-serif text-[28px] leading-none text-[#111113]">
+            Drop a Receipt
+          </h2>
+          <span
+            id="modalStepBadge"
+            class="px-3 py-1 rounded-full bg-[#F7F6F2] border border-black/[0.07] text-[11.5px] font-semibold text-[#52525B]"
+          >
+            Step 1 of 2
+          </span>
+        </div>
+
+        <button
+          id="closeReceiptModalBtn"
+          type="button"
+          class="w-8 h-8 rounded-full bg-[#F7F6F2] hover:bg-[#EAE8E1] text-[#52525B] flex items-center justify-center text-lg transition"
+          aria-label="Close modal"
+        >
+          ×
+        </button>
+      </div>
+
+      <!-- STEP 1 OF 2 -->
+      <div id="modalStep1" class="px-6 pb-6 pt-2 space-y-5">
+        <div>
+          <label for="modalCompanyInput" class="block text-[11.5px] font-bold uppercase tracking-[0.08em] text-[#71717A] mb-2">
+            Company Name
+          </label>
+          <input
+            id="modalCompanyInput"
+            type="text"
+            autocomplete="off"
+            placeholder="e.g., Kestrel Labs or any startup..."
+            class="w-full px-4 py-3.5 rounded-[14px] bg-[#F7F6F2] border border-black/[0.1] text-[15px] font-medium text-[#111113] placeholder:text-[#8E8E93] focus:outline-none focus:border-[#1A1A1D] focus:bg-white transition"
+          />
+
+          <!-- New Company Indicator Pill -->
+          <div id="newFolderBadge" class="hidden mt-2.5">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ECFDF5] border border-[#10B981]/30 text-[12px] font-semibold text-[#047857]">
+              ✦ New company — will create a new folder automatically
+            </span>
+          </div>
+
+          <!-- Autocomplete Suggestions -->
+          <div id="modalAutocompletePills" class="hidden flex-wrap gap-1.5 mt-2.5"></div>
+        </div>
+
+        <div>
+          <span class="block text-[11.5px] font-bold uppercase tracking-[0.08em] text-[#71717A] mb-2.5">
+            What happened?
+          </span>
+          <div id="modalOutcomePills" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="pt-4 border-t border-black/[0.07] flex items-center justify-between gap-3">
+          <span class="text-xs text-[#71717A] font-medium">
+            No login · Quarter-only timestamp
+          </span>
+          <button
+            id="modalNextBtn"
+            type="button"
+            disabled
+            class="btn-graphite px-6 py-3 rounded-full text-[13.5px] font-semibold disabled:opacity-30 disabled:cursor-not-allowed"
+          >
+            Continue →
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2 OF 2 -->
+      <div id="modalStep2" class="hidden px-6 pb-6 pt-2 space-y-4 max-h-[78vh] overflow-y-auto">
+        <!-- Compact Summary Strip -->
+        <div class="rounded-[14px] bg-[#F7F6F2] border border-black/[0.06] px-4 py-2.5 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p id="step2SummaryCompany" class="text-xs font-bold text-[#111113] truncate"></p>
+            <p id="step2SummaryOutcome" class="text-[11.5px] text-[#52525B] truncate"></p>
+          </div>
+          <button
+            id="modalEditStep1Btn"
+            type="button"
+            class="px-3 py-1 rounded-full bg-white border border-black/[0.08] text-xs font-semibold text-[#52525B] hover:text-[#111113] transition shrink-0"
+          >
+            Edit
+          </button>
+        </div>
+
+        <!-- Smart Auto-Fill Hint (shown when Ghosted is selected) -->
+        <div
+          id="step2AutoHint"
+          class="hidden rounded-[12px] bg-[#FFF7ED] border border-[#EA580C]/20 px-3.5 py-2 text-[12px] font-medium text-[#9A3412]"
+        >
+          Auto-filled for ghosted outcome — tap any pill below to adjust.
+        </div>
+
+        <!-- Field 3: Promised Monthly Pay -->
+        <div>
+          <span class="block text-[11.5px] font-bold uppercase tracking-[0.08em] text-[#71717A] mb-2">
+            Promised Monthly Pay
+          </span>
+          <div id="modalPayPills" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Field 4: Actually Paid -->
+        <div>
+          <span class="block text-[11.5px] font-bold uppercase tracking-[0.08em] text-[#71717A] mb-2">
+            Actually Paid
+          </span>
+          <div id="modalPaidPills" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Field 5: Unpaid / Delayed For -->
+        <div>
+          <span class="block text-[11.5px] font-bold uppercase tracking-[0.08em] text-[#71717A] mb-2">
+            Unpaid / Delayed For
+          </span>
+          <div id="modalDelayPills" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Field 6: Work Environment -->
+        <div>
+          <span class="block text-[11.5px] font-bold uppercase tracking-[0.08em] text-[#71717A] mb-2">
+            Work Environment
+          </span>
+          <div id="modalEnvPills" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Step 2 Footer Actions -->
+        <div class="pt-4 border-t border-black/[0.07] flex items-center justify-between gap-3">
+          <button
+            id="modalBackStep1Btn"
+            type="button"
+            class="px-4 py-2.5 rounded-full bg-[#F7F6F2] hover:bg-[#EAE8E1] text-[13px] font-semibold text-[#52525B] hover:text-[#111113] transition"
+          >
+            ← Back
+          </button>
+          <button
+            id="modalSubmitBtn"
+            type="button"
+            disabled
+            class="btn-graphite px-6 py-3 rounded-full text-[13.5px] font-semibold disabled:opacity-30 disabled:cursor-not-allowed"
+          >
+            Submit Anonymously
+          </button>
+        </div>
+      </div>
+
+      <!-- CONFIRMATION MICRO-STATE & POST-VOTE SHARE LOOP (POINT 5) -->
+      <div id="modalConfirmState" class="hidden px-6 py-10 sm:py-12 flex flex-col items-center justify-center text-center">
+        <div class="w-16 h-16 rounded-full bg-[#ECFDF5] border border-[#10B981]/30 flex items-center justify-center mb-5 check-pop">
+          <svg class="w-8 h-8 text-[#047857]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h3 id="modalConfirmHeadline" class="font-serif text-[34px] sm:text-[38px] leading-tight text-[#111113]">
+          Logged in <em class="italic">12 seconds</em>.
+        </h3>
+        <p id="modalConfirmSub" class="mt-2.5 text-[14.5px] text-[#52525B] max-w-sm leading-relaxed">
+          Your vote is now live. Send Receipts to one friend who got ghosted.
+        </p>
+
+        <div class="mt-7 w-full flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button
+            id="modalCopyShareBtn"
+            type="button"
+            class="btn-graphite w-full sm:w-auto px-6 py-3 rounded-full text-[13.5px] font-semibold"
+          >
+            Copy Share Link
+          </button>
+          <button
+            id="modalOpenFolderBtn"
+            type="button"
+            class="w-full sm:w-auto px-6 py-3 rounded-full bg-[#F7F6F2] hover:bg-[#EAE8E1] border border-black/[0.08] text-[13.5px] font-semibold text-[#111113] transition"
+          >
+            Open Folder →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       FLOATING 15-SECOND POP-UP DIALOG (REFINED LIGHT EDITORIAL GLASS CARD)
+  ========================================================================== -->
+  <aside
+    id="fifteenSecPopup"
+    class="fifteen-popup hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 sm:w-[376px] z-40 rounded-[24px] p-5 pt-[22px] text-[#111113] opacity-0 translate-y-5"
+    role="dialog"
+    aria-label="Contribute an anonymous vote"
+  >
+    <div class="fifteen-popup-accent" aria-hidden="true"></div>
+
+    <div class="flex items-center justify-between gap-2 mb-3">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F7F6F2] border border-black/[0.08] text-[11.5px] font-semibold text-[#52525B]">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#10B981] pulse-dot"></span>
+        5 taps · 0 typing
+      </span>
+      <button
+        id="closeFifteenPopupBtn"
+        type="button"
+        class="w-7 h-7 rounded-full bg-[#F7F6F2] hover:bg-[#EAE8E1] text-[#71717A] hover:text-[#111113] flex items-center justify-center text-xs font-semibold transition"
+        aria-label="Dismiss pop-up"
+      >
+        ✕
+      </button>
+    </div>
+
+    <p class="text-[18px] leading-[1.3] font-bold text-[#111113] tracking-[-0.015em] mb-4">
+      Your <em class="em-contrast text-[#047857]">15-second</em> vote saves the next applicant <em class="em-contrast text-[#111113]">weeks</em>.
+    </p>
+
+    <div class="flex items-center justify-between gap-3 pt-3 border-t border-black/[0.07]">
+      <span class="text-[12px] font-medium text-[#71717A]">
+        100% anonymous · No login
+      </span>
+      <button
+        id="proceedFifteenPopupBtn"
+        type="button"
+        class="btn-graphite py-2.5 px-5 rounded-full text-[13.5px] font-semibold inline-flex items-center gap-1.5 shrink-0"
+      >
+        <span>Proceed</span>
+        <span class="btn-arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       REQUEST REVIEW MODAL
+  ========================================================================== -->
+  <div
+    id="reviewModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="reviewModalTitle"
+  >
+    <div class="bg-white w-full max-w-md rounded-[26px] p-7 shadow-2xl border border-black/[0.08] view-enter">
+      <div class="flex items-start justify-between gap-3 mb-3">
+        <h2 id="reviewModalTitle" class="font-serif text-3xl text-[#111113]">Request a Review</h2>
+        <button
+          id="closeReviewModalBtn"
+          type="button"
+          class="w-8 h-8 rounded-full bg-[#F7F6F2] text-[#52525B] flex items-center justify-center text-base"
+          aria-label="Close review modal"
+        >
+          ×
+        </button>
+      </div>
+      <p class="text-sm text-[#52525B] leading-relaxed mb-5">
+        Receipts publishes aggregated percentages only—never personal names, job titles, or free-text rants.
+        Represent a listed company and spotted duplicate spam or a naming issue? Reach out from your official domain:
+      </p>
+      <div class="rounded-2xl bg-[#F7F6F2] px-4 py-3 flex items-center justify-between gap-2 mb-5">
+        <span id="reviewEmailText" class="text-sm font-semibold text-[#111113] select-all">
+          review@receipts.work
+        </span>
+        <button
+          id="copyReviewEmailBtn"
+          type="button"
+          class="bg-white border border-black/[0.08] px-3 py-1.5 rounded-xl text-xs font-semibold text-[#111113] hover:bg-[#EAE8E1] transition"
+        >
+          Copy
+        </button>
+      </div>
+      <div class="flex justify-end">
+        <button id="doneReviewBtn" type="button" class="btn-graphite px-5 py-2.5 rounded-full text-xs font-semibold">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       CONFIRMATION TOAST
+  ========================================================================== -->
+  <div
+    id="toast"
+    class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-2 transition-all duration-300"
+    role="status"
+    aria-live="polite"
+  >
+    <div class="px-5 py-3 rounded-full bg-[#1A1A1D] text-white text-xs sm:text-sm font-semibold shadow-2xl flex items-center gap-2 whitespace-nowrap">
+      <span class="w-2 h-2 rounded-full bg-[#34D399]"></span>
+      <span id="toastText">Copied.</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       APPLICATION SCRIPT
+  ========================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * ZERO-CODE LIVE BACKEND CONFIGURATION (GOOGLE SHEETS + APPS SCRIPT)
+     * =========================================================================
+     */
+    const CONFIG = {
+      SHEET_CSV_URL: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRoh7wHG2ghfVnCDdSNnXMT3eLsw4_xqehAJX9oC9JlbeE0ycn9K3d4JRdX60QxrBbhB_mV7vwuYkld/pub?gid=1001&single=true&output=csv',
+      APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwrOQXeB3aiJpkdcIjbSL_MxYYFB-1zLm9FYZ_jH_uL3fZWYOQnDkjPf-kKfNggUYPvtg/exec',
+      MIN_LIVE_COUNT: 50,
+    };
+
+    const STORAGE_KEY = 'receipts_votes_v2';
+
+    const OPTIONS = {
+      outcome: [
+        { label: 'Paid & Smooth', dot: '#10B981', accent: 'linear-gradient(90deg, #047857, #10B981)' },
+        { label: 'Delayed / Unpaid', dot: '#EA580C', accent: 'linear-gradient(90deg, #9A3412, #EA580C)' },
+        { label: 'Ghosted After Task', dot: '#F43F5E', accent: 'linear-gradient(90deg, #BE123C, #F43F5E)' },
+        { label: 'Ghosted After Interview', dot: '#F43F5E', accent: 'linear-gradient(90deg, #BE123C, #F43F5E)' },
+        { label: 'Role Mismatch', dot: '#6366F1', accent: 'linear-gradient(90deg, #4338CA, #6366F1)' },
+      ],
+      promisedPay: [
+        'Unpaid (₹0)',
+        '< ₹10k',
+        '₹10k–₹25k',
+        '₹25k–₹50k',
+        '₹50k–₹1L',
+        '₹1L–₹2L',
+        '₹2L+',
+      ],
+      actuallyPaid: [
+        'Full',
+        'Partial',
+        'None (₹0)',
+        'N/A (Ghosted)',
+      ],
+      delayTimeline: [
+        'On Time / N/A',
+        '< 1 Month',
+        '1–3 Months',
+        '3+ Months',
+        'Still Unpaid',
+      ],
+      environment: [
+        'Healthy & Supportive',
+        'Fast / High Pressure',
+        'Chaotic / Micromanaged',
+        'Toxic / Overtime',
+        'Hiring Stage Only',
+      ],
+    };
+
+    const DIRECTORY_FILTERS = [
+      { id: 'all', label: 'All Companies' },
+      { id: 'paid_smooth', label: 'Paid & Smooth' },
+      { id: 'ghosted', label: 'Ghosted' },
+      { id: 'delayed', label: 'Delayed / Unpaid' },
+      { id: 'healthy', label: 'Healthy Vibe' },
+    ];
+
+    /**
+     * Curated, non-repetitive editorial gradient palette (zero yellow-on-yellow clashes)
+     */
+    const PALETTE = {
+      emerald: {
+        label: 'Paid & Smooth',
+        dot: '#10B981',
+        ring: '#34D399',
+        gradient: 'linear-gradient(135deg, #047857 0%, #10B981 52%, #6EE7B7 100%)',
+        coverGlow: 'radial-gradient(circle at 80% 10%, rgba(16, 185, 129, 0.38) 0%, transparent 58%)',
+      },
+      cobalt: {
+        label: 'Paid & Smooth',
+        dot: '#3B82F6',
+        ring: '#93C5FD',
+        gradient: 'linear-gradient(135deg, #1D4ED8 0%, #3B82F6 52%, #93C5FD 100%)',
+        coverGlow: 'radial-gradient(circle at 80% 10%, rgba(59, 130, 246, 0.38) 0%, transparent 58%)',
+      },
+      oceanTeal: {
+        label: 'Paid & Smooth',
+        dot: '#14B8A6',
+        ring: '#5EEAD4',
+        gradient: 'linear-gradient(135deg, #0F766E 0%, #14B8A6 52%, #5EEAD4 100%)',
+        coverGlow: 'radial-gradient(circle at 80% 10%, rgba(20, 184, 166, 0.38) 0%, transparent 58%)',
+      },
+      crimson: {
+        label: 'Ghosted',
+        dot: '#F43F5E',
+        ring: '#FDA4AF',
+        gradient: 'linear-gradient(135deg, #BE123C 0%, #F43F5E 52%, #FDA4AF 100%)',
+        coverGlow: 'radial-gradient(circle at 80% 10%, rgba(244, 63, 94, 0.38) 0%, transparent 58%)',
+      },
+      copper: {
+        label: 'Delayed',
+        dot: '#EA580C',
+        ring: '#FDBA74',
+        gradient: 'linear-gradient(135deg, #9A3412 0%, #EA580C 52%, #FDBA74 100%)',
+        coverGlow: 'radial-gradient(circle at 80% 10%, rgba(234, 88, 12, 0.38) 0%, transparent 58%)',
+      },
+      indigo: {
+        label: 'Role Mismatch',
+        dot: '#6366F1',
+        ring: '#A5B4FC',
+        gradient: 'linear-gradient(135deg, #4338CA 0%, #6366F1 52%, #A5B4FC 100%)',
+        coverGlow: 'radial-gradient(circle at 80% 10%, rgba(99, 102, 241, 0.38) 0%, transparent 58%)',
+      },
+    };
+
+    /* =========================================================================
+       8 SEEDED FICTIONAL COMPANIES (60 TOTAL VOTES, NON-REPEATING ADJACENT COLORS)
+       1. Kestrel Labs (11) — Emerald Teal
+       2. Velox Systems (9) — Crimson Coral
+       3. Niva Studio (8)   — Electric Sapphire Cobalt
+       4. PulseGrid (8)     — Burnt Terracotta Copper
+       5. Vero Commerce (7) — Royal Indigo Violet
+       6. Aurelia Media (6) — Deep Ocean Teal
+       7. Stratos Pay (6)   — Vivid Crimson Coral
+       8. FoundryNine (5)   — Burnt Terracotta Copper
+    ========================================================================= */
+    const DEMO_SEED_VOTES = [
+      // 1. Kestrel Labs (11 votes) — Paid & Smooth (Emerald Teal)
+      { company: 'Kestrel Labs', outcome: 'Paid & Smooth', promisedPay: '₹25k–₹50k', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Healthy & Supportive', quarter: 'Q4 2026' },
+      { company: 'Kestrel Labs', outcome: 'Paid & Smooth', promisedPay: '₹25k–₹50k', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Healthy & Supportive', quarter: 'Q4 2026' },
+      { company: 'Kestrel Labs', outcome: 'Paid & Smooth', promisedPay: '₹50k–₹1L', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Healthy & Supportive', quarter: 'Q4 2026' },
+      { company: 'Kestrel Labs', outcome: 'Paid & Smooth', promisedPay: '₹25k–₹50k', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Healthy & Supportive', quarter: 'Q4 2026' },
+      { company: 'Kestrel Labs', outcome: 'Paid & Smooth', promisedPay: '₹25k–₹50k', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Healthy & Supportive', quarter: 'Q4 2026' },
+      { company: 'Kestrel Labs', outcome: 'Paid & Smooth', promisedPay: '₹50k–₹1L', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Healthy & Supportive', quarter: 'Q3 2026' },
+      { company: 'Kestrel Labs', outcome: 'Paid & Smooth', promisedPay: '₹25k–₹50k', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Healthy & Supportive', quarter: 'Q3 2026' },
+      { company: 'Kestrel Labs', outcome: 'Paid & Smooth', promisedPay: '₹25k–₹50k', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Fast / High Pressure', quarter: 'Q3 2026' },
+      { company: 'Kestrel Labs', outcome: 'Paid & Smooth', promisedPay: '₹25k–₹50k', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Healthy & Supportive', quarter: 'Q4 2026' },
+      { company: 'Kestrel Labs', outcome: 'Delayed / Unpaid', promisedPay: '₹25k–₹50k', actuallyPaid: 'Partial', delayTimeline: '< 1 Month', environment: 'Fast / High Pressure', quarter: 'Q3 2026' },
+      { company: 'Kestrel Labs', outcome: 'Ghosted After Interview', promisedPay: '₹25k–₹50k', actuallyPaid: 'N/A (Ghosted)', delayTimeline: 'On Time / N/A', environment: 'Hiring Stage Only', quarter: 'Q4 2026' },
+
+      // 2. Velox Systems (9 votes) — Ghosted After Task (Crimson Coral)
+      { company: 'Velox Systems', outcome: 'Ghosted After Task', promisedPay: '₹10k–₹25k', actuallyPaid: 'N/A (Ghosted)', delayTimeline: 'On Time / N/A', environment: 'Hiring Stage Only', quarter: 'Q4 2026' },
+      { company: 'Velox Systems', outcome: 'Ghosted After Task', promisedPay: '₹10k–₹25k', actuallyPaid: 'N/A (Ghosted)', delayTimeline: 'On Time / N/A', environment: 'Hiring Stage Only', quarter: 'Q4 2026' },
+      { company: 'Velox Systems', outcome: 'Ghosted After Task', promisedPay: '₹10k–₹25k', actuallyPaid: 'N/A (Ghosted)', delayTimeline: 'On Time / N/A', environment: 'Hiring Stage Only', quarter: 'Q4 2026' },
+      { company: 'Velox Systems', outcome: 'Ghosted After Task', promisedPay: 'Unpaid (₹0)', actuallyPaid: 'N/A (Ghosted)', delayTimeline: 'On Time / N/A', environment: 'Hiring Stage Only', quarter: 'Q4 2026' },
+      { company: 'Velox Systems', outcome: 'Ghosted After Task', promisedPay: '₹10k–₹25k', actuallyPaid: 'N/A (Ghosted)', delayTimeline: 'On Time / N/A', environment: 'Hiring Stage Only', quarter: 'Q3 2026' },
+      { company: 'Velox Systems', outcome: 'Ghosted After Interview', promisedPay: '₹10k–₹25k', actuallyPaid: 'N/A (Ghosted)', delayTimeline: 'On Time / N/A', environment: 'Hiring Stage Only', quarter: 'Q4 2026' },
+      { company: 'Velox Systems', outcome: 'Delayed / Unpaid', promisedPay: '₹10k–₹25k', actuallyPaid: 'Partial', delayTimeline: '1–3 Months', environment: 'Chaotic / Micromanaged', quarter: 'Q3 2026' },
+      { company: 'Velox Systems', outcome: 'Paid & Smooth', promisedPay: '₹25k–₹50k', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Fast / High Pressure', quarter: 'Q3 2026' },
+      { company: 'Velox Systems', outcome: 'Delayed / Unpaid', promisedPay: '₹10k–₹25k', actuallyPaid: 'None (₹0)', delayTimeline: 'Still Unpaid', environment: 'Chaotic / Micromanaged', quarter: 'Q3 2026' },
+
+      // 3. Niva Studio (8 votes) — Paid & Smooth (Electric Sapphire Cobalt)
+      { company: 'Niva Studio', outcome: 'Paid & Smooth', promisedPay: '₹50k–₹1L', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Fast / High Pressure', quarter: 'Q4 2026' },
+      { company: 'Niva Studio', outcome: 'Paid & Smooth', promisedPay: '₹50k–₹1L', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Fast / High Pressure', quarter: 'Q4 2026' },
+      { company: 'Niva Studio', outcome: 'Paid & Smooth', promisedPay: '₹1L–₹2L', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Fast / High Pressure', quarter: 'Q4 2026' },
+      { company: 'Niva Studio', outcome: 'Paid & Smooth', promisedPay: '₹50k–₹1L', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Healthy & Supportive', quarter: 'Q4 2026' },
+      { company: 'Niva Studio', outcome: 'Paid & Smooth', promisedPay: '₹50k–₹1L', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Fast / High Pressure', quarter: 'Q3 2026' },
+      { company: 'Niva Studio', outcome: 'Paid & Smooth', promisedPay: '₹50k–₹1L', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Fast / High Pressure', quarter: 'Q3 2026' },
+      { company: 'Niva Studio', outcome: 'Paid & Smooth', promisedPay: '₹50k–₹1L', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Fast / High Pressure', quarter: 'Q4 2026' },
+      { company: 'Niva Studio', outcome: 'Ghosted After Interview', promisedPay: '₹50k–₹1L', actuallyPaid: 'N/A (Ghosted)', delayTimeline: 'On Time / N/A', environment: 'Hiring Stage Only', quarter: 'Q4 2026' },
+
+      // 4. PulseGrid (8 votes) — Delayed / Unpaid (Burnt Terracotta Copper)
+      { company: 'PulseGrid', outcome: 'Delayed / Unpaid', promisedPay: '₹10k–₹25k', actuallyPaid: 'Partial', delayTimeline: '1–3 Months', environment: 'Chaotic / Micromanaged', quarter: 'Q4 2026' },
+      { company: 'PulseGrid', outcome: 'Delayed / Unpaid', promisedPay: '₹10k–₹25k', actuallyPaid: 'None (₹0)', delayTimeline: 'Still Unpaid', environment: 'Toxic / Overtime', quarter: 'Q4 2026' },
+      { company: 'PulseGrid', outcome: 'Delayed / Unpaid', promisedPay: '₹10k–₹25k', actuallyPaid: 'Partial', delayTimeline: '1–3 Months', environment: 'Chaotic / Micromanaged', quarter: 'Q4 2026' },
+      { company: 'PulseGrid', outcome: 'Delayed / Unpaid', promisedPay: '₹10k–₹25k', actuallyPaid: 'Partial', delayTimeline: '3+ Months', environment: 'Chaotic / Micromanaged', quarter: 'Q3 2026' },
+      { company: 'PulseGrid', outcome: 'Paid & Smooth', promisedPay: '₹25k–₹50k', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Fast / High Pressure', quarter: 'Q4 2026' },
+      { company: 'PulseGrid', outcome: 'Paid & Smooth', promisedPay: '₹10k–₹25k', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Chaotic / Micromanaged', quarter: 'Q3 2026' },
+      { company: 'PulseGrid', outcome: 'Ghosted After Task', promisedPay: '₹10k–₹25k', actuallyPaid: 'N/A (Ghosted)', delayTimeline: 'On Time / N/A', environment: 'Hiring Stage Only', quarter: 'Q4 2026' },
+      { company: 'PulseGrid', outcome: 'Role Mismatch', promisedPay: '₹10k–₹25k', actuallyPaid: 'Full', delayTimeline: '< 1 Month', environment: 'Chaotic / Micromanaged', quarter: 'Q3 2026' },
+
+      // 5. Vero Commerce (7 votes) — Role Mismatch (Royal Indigo Violet)
+      { company: 'Vero Commerce', outcome: 'Role Mismatch', promisedPay: '₹10k–₹25k', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Chaotic / Micromanaged', quarter: 'Q4 2026' },
+      { company: 'Vero Commerce', outcome: 'Role Mismatch', promisedPay: '₹10k–₹25k', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Fast / High Pressure', quarter: 'Q4 2026' },
+      { company: 'Vero Commerce', outcome: 'Role Mismatch', promisedPay: '₹10k–₹25k', actuallyPaid: 'Partial', delayTimeline: '< 1 Month', environment: 'Chaotic / Micromanaged', quarter: 'Q4 2026' },
+      { company: 'Vero Commerce', outcome: 'Role Mismatch', promisedPay: '₹25k–₹50k', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Chaotic / Micromanaged', quarter: 'Q3 2026' },
+      { company: 'Vero Commerce', outcome: 'Paid & Smooth', promisedPay: '₹25k–₹50k', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Fast / High Pressure', quarter: 'Q4 2026' },
+      { company: 'Vero Commerce', outcome: 'Paid & Smooth', promisedPay: '₹10k–₹25k', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Fast / High Pressure', quarter: 'Q3 2026' },
+      { company: 'Vero Commerce', outcome: 'Ghosted After Interview', promisedPay: '₹10k–₹25k', actuallyPaid: 'N/A (Ghosted)', delayTimeline: 'On Time / N/A', environment: 'Hiring Stage Only', quarter: 'Q3 2026' },
+
+      // 6. Aurelia Media (6 votes) — Paid & Smooth (Deep Ocean Teal)
+      { company: 'Aurelia Media', outcome: 'Paid & Smooth', promisedPay: '₹25k–₹50k', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Healthy & Supportive', quarter: 'Q4 2026' },
+      { company: 'Aurelia Media', outcome: 'Paid & Smooth', promisedPay: '₹25k–₹50k', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Healthy & Supportive', quarter: 'Q4 2026' },
+      { company: 'Aurelia Media', outcome: 'Paid & Smooth', promisedPay: '₹50k–₹1L', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Healthy & Supportive', quarter: 'Q4 2026' },
+      { company: 'Aurelia Media', outcome: 'Paid & Smooth', promisedPay: '₹25k–₹50k', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Healthy & Supportive', quarter: 'Q3 2026' },
+      { company: 'Aurelia Media', outcome: 'Paid & Smooth', promisedPay: '₹25k–₹50k', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Fast / High Pressure', quarter: 'Q3 2026' },
+      { company: 'Aurelia Media', outcome: 'Role Mismatch', promisedPay: '₹25k–₹50k', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Fast / High Pressure', quarter: 'Q3 2026' },
+
+      // 7. Stratos Pay (6 votes) — Ghosted After Interview (Vivid Crimson Coral)
+      { company: 'Stratos Pay', outcome: 'Ghosted After Interview', promisedPay: '₹50k–₹1L', actuallyPaid: 'N/A (Ghosted)', delayTimeline: 'On Time / N/A', environment: 'Hiring Stage Only', quarter: 'Q4 2026' },
+      { company: 'Stratos Pay', outcome: 'Ghosted After Interview', promisedPay: '₹50k–₹1L', actuallyPaid: 'N/A (Ghosted)', delayTimeline: 'On Time / N/A', environment: 'Hiring Stage Only', quarter: 'Q4 2026' },
+      { company: 'Stratos Pay', outcome: 'Ghosted After Interview', promisedPay: '₹1L–₹2L', actuallyPaid: 'N/A (Ghosted)', delayTimeline: 'On Time / N/A', environment: 'Hiring Stage Only', quarter: 'Q4 2026' },
+      { company: 'Stratos Pay', outcome: 'Ghosted After Task', promisedPay: '₹50k–₹1L', actuallyPaid: 'N/A (Ghosted)', delayTimeline: 'On Time / N/A', environment: 'Hiring Stage Only', quarter: 'Q3 2026' },
+      { company: 'Stratos Pay', outcome: 'Paid & Smooth', promisedPay: '₹50k–₹1L', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Fast / High Pressure', quarter: 'Q3 2026' },
+      { company: 'Stratos Pay', outcome: 'Delayed / Unpaid', promisedPay: '₹50k–₹1L', actuallyPaid: 'Partial', delayTimeline: '< 1 Month', environment: 'Fast / High Pressure', quarter: 'Q3 2026' },
+
+      // 8. FoundryNine (5 votes) — Delayed / Unpaid (Burnt Terracotta Copper)
+      { company: 'FoundryNine', outcome: 'Delayed / Unpaid', promisedPay: '< ₹10k', actuallyPaid: 'None (₹0)', delayTimeline: 'Still Unpaid', environment: 'Toxic / Overtime', quarter: 'Q4 2026' },
+      { company: 'FoundryNine', outcome: 'Delayed / Unpaid', promisedPay: '< ₹10k', actuallyPaid: 'Partial', delayTimeline: '3+ Months', environment: 'Toxic / Overtime', quarter: 'Q4 2026' },
+      { company: 'FoundryNine', outcome: 'Delayed / Unpaid', promisedPay: '₹10k–₹25k', actuallyPaid: 'Partial', delayTimeline: '1–3 Months', environment: 'Chaotic / Micromanaged', quarter: 'Q3 2026' },
+      { company: 'FoundryNine', outcome: 'Paid & Smooth', promisedPay: '₹10k–₹25k', actuallyPaid: 'Full', delayTimeline: 'On Time / N/A', environment: 'Fast / High Pressure', quarter: 'Q3 2026' },
+      { company: 'FoundryNine', outcome: 'Ghosted After Task', promisedPay: '< ₹10k', actuallyPaid: 'N/A (Ghosted)', delayTimeline: 'On Time / N/A', environment: 'Hiring Stage Only', quarter: 'Q3 2026' },
+    ];
+
+    /* =========================================================================
+       PURE IN-MEMORY APPLICATION STATE (ZERO window.history CALLS)
+    ========================================================================= */
+    const state = {
+      view: 'home', // 'home' | 'dossier' | 'insights'
+      activeCompanyId: null,
+      savedScrollY: 0,
+      rawVotes: [],
+      searchQuery: '',
+      activeFilter: 'all',
+      sortBy: 'most_reports',
+      isLiveMode: Boolean(CONFIG.SHEET_CSV_URL && CONFIG.SHEET_CSV_URL.trim()),
+      modalStep: 1,
+      voteStartTime: 0,
+      lastSubmittedCompany: '',
+      popupDismissed: false,
+      popupVisible: false,
+      popupTimer: null,
+      form: {
+        company: '',
+        outcome: '',
+        promisedPay: '',
+        actuallyPaid: '',
+        delayTimeline: '',
+        environment: '',
+      },
+      toastTimer: null,
+    };
+
+    /* =========================================================================
+       UTILITIES
+    ========================================================================= */
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function normalizeKey(name) {
+      return String(name || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    function formatCompanyName(raw) {
+      const cleaned = String(raw || '').trim().replace(/\s+/g, ' ');
+      if (!cleaned) return '';
+      if (cleaned === cleaned.toLowerCase()) {
+        return cleaned.replace(/\b\w/g, (ch) => ch.toUpperCase());
+      }
+      return cleaned;
+    }
+
+    function getCompanyInitials(name) {
+      const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+      if (!parts.length) return 'R';
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+
+    function getCurrentQuarter() {
+      const now = new Date();
+      return `Q${Math.floor(now.getMonth() / 3) + 1} ${now.getFullYear()}`;
+    }
+
+    function getQuarterRank(qStr) {
+      const m = String(qStr || '').match(/Q([1-4])\s*(\d{4})/i);
+      return m ? parseInt(m[2], 10) * 10 + parseInt(m[1], 10) : 0;
+    }
+
+    function getMode(arr) {
+      if (!arr.length) return null;
+      const map = new Map();
+      arr.forEach((v) => {
+        if (!v) return;
+        map.set(v, (map.get(v) || 0) + 1);
+      });
+      let best = null;
+      let max = -1;
+      map.forEach((count, key) => {
+        if (count > max) {
+          max = count;
+          best = key;
+        }
+      });
+      return best;
+    }
+
+    function getShortVibe(vibe) {
+      switch (vibe) {
+        case 'Healthy & Supportive': return 'Healthy';
+        case 'Fast / High Pressure': return 'High Pressure';
+        case 'Chaotic / Micromanaged': return 'Chaotic';
+        case 'Toxic / Overtime': return 'Toxic';
+        case 'Hiring Stage Only': return 'Hiring Stage';
+        default: return vibe || 'Mixed';
+      }
+    }
+
+    function getOutcomeColor(label) {
+      switch (label) {
+        case 'Paid & Smooth': return '#10B981';
+        case 'Delayed / Unpaid': return '#EA580C';
+        case 'Ghosted After Task': return '#F43F5E';
+        case 'Ghosted After Interview': return '#FB7185';
+        case 'Role Mismatch': return '#6366F1';
+        default: return '#71717A';
+      }
+    }
+
+    /**
+     * Assigns distinct, non-repeating editorial gradients to each company
+     */
+    function getCompanyPalette(c) {
+      const topOutcome = c.outcomes[0]?.label || 'Paid & Smooth';
+
+      if (topOutcome === 'Role Mismatch') return PALETTE.indigo;
+      if (topOutcome === 'Ghosted After Task' || topOutcome === 'Ghosted After Interview') return PALETTE.crimson;
+      if (topOutcome === 'Delayed / Unpaid') return PALETTE.copper;
+
+      // Paid & Smooth — distribute cleanly across Emerald Teal, Sapphire Cobalt, Deep Ocean Teal
+      if (c.key === 'kestrel labs') return PALETTE.emerald;
+      if (c.key === 'niva studio') return PALETTE.cobalt;
+      if (c.key === 'aurelia media') return PALETTE.oceanTeal;
+
+      // Deterministic hash for any newly created Paid & Smooth company
+      let hash = 0;
+      for (let i = 0; i < c.key.length; i++) hash = (hash * 31 + c.key.charCodeAt(i)) % 3;
+      return [PALETTE.emerald, PALETTE.cobalt, PALETTE.oceanTeal][hash];
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Could not copy automatically.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    /* =========================================================================
+       LIVE GOOGLE SHEETS CSV PARSER
+    ========================================================================= */
+    function parseCSV(csvText) {
+      const rows = [];
+      let row = [];
+      let field = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < csvText.length; i++) {
+        const c = csvText[i];
+        const next = csvText[i + 1];
+        if (inQuotes) {
+          if (c === '"' && next === '"') { field += '"'; i++; }
+          else if (c === '"') inQuotes = false;
+          else field += c;
+        } else {
+          if (c === '"') inQuotes = true;
+          else if (c === ',') { row.push(field.trim()); field = ''; }
+          else if (c === '\r' && next === '\n') { row.push(field.trim()); rows.push(row); row = []; field = ''; i++; }
+          else if (c === '\n' || c === '\r') { row.push(field.trim()); rows.push(row); row = []; field = ''; }
+          else field += c;
+        }
+      }
+      if (field.length > 0 || row.length > 0) { row.push(field.trim()); rows.push(row); }
+      if (rows.length < 2) return [];
+
+      const headers = rows[0].map((h) => h.toLowerCase().replace(/[^a-z0-9]/g, ''));
+      const idx = (keys, fallback) => {
+        const found = headers.findIndex((h) => keys.some((k) => h.includes(k)));
+        return found >= 0 ? found : fallback;
+      };
+
+      const iCompany = idx(['company'], 0);
+      const iOutcome = idx(['outcome', 'happened'], 1);
+      const iPromised = idx(['promised', 'pay', 'stipend'], 2);
+      const iActual = idx(['actual', 'paid'], 3);
+      const iDelay = idx(['delay', 'unpaidfor', 'timeline'], 4);
+      const iEnv = idx(['environment', 'vibe', 'culture'], 5);
+      const iQuarter = idx(['quarter', 'period'], 6);
+
+      return rows
+        .slice(1)
+        .filter((r) => r.length > 1 && r[iCompany])
+        .map((r) => ({
+          company: r[iCompany] || '',
+          outcome: r[iOutcome] || 'Paid & Smooth',
+          promisedPay: r[iPromised] || 'Unpaid (₹0)',
+          actuallyPaid: r[iActual] === 'Partial (Cut / %)' ? 'Partial' : (r[iActual] || 'Full'),
+          delayTimeline: r[iDelay] || 'On Time / N/A',
+          environment: r[iEnv] || 'Hiring Stage Only',
+          quarter: r[iQuarter] || getCurrentQuarter(),
+        }));
+    }
+
+    /* =========================================================================
+       AGGREGATION ENGINE
+    ========================================================================= */
+    function aggregateCompanies(votes) {
+      const grouped = new Map();
+
+      votes.forEach((v) => {
+        const key = normalizeKey(v.company);
+        if (!key) return;
+        if (!grouped.has(key)) {
+          grouped.set(key, { key, name: v.company.trim(), votes: [] });
+        }
+        grouped.get(key).votes.push(v);
+      });
+
+      return Array.from(grouped.values()).map((g) => {
+        const total = g.votes.length;
+
+        const uniqueQuarters = Array.from(new Set(g.votes.map((v) => v.quarter || getCurrentQuarter())))
+          .sort((a, b) => getQuarterRank(a) - getQuarterRank(b));
+        const latestQuarter = uniqueQuarters[uniqueQuarters.length - 1] || getCurrentQuarter();
+
+        const outcomeCounts = {};
+        OPTIONS.outcome.forEach((o) => (outcomeCounts[o.label] = 0));
+        g.votes.forEach((v) => {
+          outcomeCounts[v.outcome] = (outcomeCounts[v.outcome] || 0) + 1;
+        });
+
+        const outcomesNonZero = OPTIONS.outcome
+          .map((o) => ({
+            label: o.label,
+            count: outcomeCounts[o.label] || 0,
+            pct: Math.round(((outcomeCounts[o.label] || 0) / total) * 100),
+          }))
+          .filter((o) => o.count > 0)
+          .sort((a, b) => b.count - a.count);
+
+        const paidSmoothPct = Math.round(((outcomeCounts['Paid & Smooth'] || 0) / total) * 100);
+        const ghostedCount = (outcomeCounts['Ghosted After Task'] || 0) + (outcomeCounts['Ghosted After Interview'] || 0);
+        const ghostedPct = Math.round((ghostedCount / total) * 100);
+        const delayedCount = outcomeCounts['Delayed / Unpaid'] || 0;
+        const delayedPct = Math.round((delayedCount / total) * 100);
+
+        const nonGhosted = g.votes.filter(
+          (v) =>
+            v.actuallyPaid !== 'N/A (Ghosted)' &&
+            v.outcome !== 'Ghosted After Task' &&
+            v.outcome !== 'Ghosted After Interview'
+        );
+        const paidInFullPct =
+          nonGhosted.length > 0
+            ? Math.round((nonGhosted.filter((v) => v.actuallyPaid === 'Full').length / nonGhosted.length) * 100)
+            : null;
+
+        const fullCount = g.votes.filter((v) => v.actuallyPaid === 'Full').length;
+        const partialCount = g.votes.filter((v) => v.actuallyPaid === 'Partial').length;
+        const noneCount = g.votes.filter((v) => v.actuallyPaid === 'None (₹0)').length;
+        const naCount = g.votes.filter((v) => v.actuallyPaid === 'N/A (Ghosted)').length;
+
+        const payoutSplit = [
+          { label: 'Full', pct: Math.round((fullCount / total) * 100), color: '#10B981' },
+          { label: 'Partial', pct: Math.round((partialCount / total) * 100), color: '#EA580C' },
+          { label: 'None', pct: Math.round((noneCount / total) * 100), color: '#F43F5E' },
+          { label: 'N/A', pct: Math.round((naCount / total) * 100), color: '#94A3B8' },
+        ].filter((s) => s.pct > 0);
+
+        const nonOnTimeDelays = g.votes
+          .map((v) => v.delayTimeline)
+          .filter((d) => d && d !== 'On Time / N/A');
+        const payoutTiming = nonOnTimeDelays.length > 0 ? getMode(nonOnTimeDelays) : 'Mostly On Time';
+
+        const typicalPay = getMode(g.votes.map((v) => v.promisedPay)) || '—';
+
+        const envNonZero = OPTIONS.environment
+          .map((label) => {
+            const count = g.votes.filter((v) => v.environment === label).length;
+            return { label, count, pct: Math.round((count / total) * 100) };
+          })
+          .filter((e) => e.count > 0)
+          .sort((a, b) => b.count - a.count);
+
+        const nonHiringVibes = g.votes
+          .map((v) => v.environment)
+          .filter((e) => e && e !== 'Hiring Stage Only');
+        const dominantVibe =
+          nonHiringVibes.length > 0
+            ? getMode(nonHiringVibes)
+            : getMode(g.votes.map((v) => v.environment)) || 'Hiring Stage Only';
+
+        return {
+          key: g.key,
+          name: g.name,
+          total,
+          latestQuarter,
+          outcomes: outcomesNonZero,
+          paidSmoothPct,
+          ghostedPct,
+          delayedCount,
+          delayedPct,
+          paidInFullPct,
+          payoutSplit,
+          payoutTiming,
+          typicalPay,
+          envNonZero,
+          dominantVibe,
+        };
+      });
+    }
+
+    function getSortedCompanies(allCompanies) {
+      return [...allCompanies].sort((a, b) => {
+        if (state.sortBy === 'highest_paid') {
+          return (b.paidInFullPct ?? -1) - (a.paidInFullPct ?? -1) || b.total - a.total;
+        }
+        if (state.sortBy === 'most_ghosting') {
+          return b.ghostedPct - a.ghostedPct || b.total - a.total;
+        }
+        return b.total - a.total;
+      });
+    }
+
+    function matchesFilter(c, filterId) {
+      if (filterId === 'paid_smooth') return c.paidSmoothPct >= 50;
+      if (filterId === 'ghosted') return c.ghostedPct >= 35;
+      if (filterId === 'delayed') return c.delayedCount > 0;
+      if (filterId === 'healthy') return c.dominantVibe === 'Healthy & Supportive';
+      return true;
+    }
+
+    /* =========================================================================
+       DATA LOADING & PERSISTENCE
+    ========================================================================= */
+    async function loadData() {
+      const loadingEl = document.getElementById('loadingState');
+      const errorEl = document.getElementById('errorState');
+      errorEl.classList.add('hidden');
+
+      if (state.isLiveMode) {
+        loadingEl.classList.remove('hidden');
+        try {
+          const res = await fetch(CONFIG.SHEET_CSV_URL, { cache: 'no-store' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const text = await res.text();
+          state.rawVotes = parseCSV(text);
+          loadingEl.classList.add('hidden');
+          renderAll();
+        } catch (err) {
+          console.error('Sheet CSV load error:', err);
+          loadingEl.classList.add('hidden');
+          errorEl.classList.remove('hidden');
+        }
+      } else {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            state.rawVotes = Array.isArray(parsed) && parsed.length ? parsed : [...DEMO_SEED_VOTES];
+          } else {
+            state.rawVotes = [...DEMO_SEED_VOTES];
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state.rawVotes));
+          }
+        } catch (e) {
+          state.rawVotes = [...DEMO_SEED_VOTES];
+        }
+        const sampleBtn = document.getElementById('sampleDataBtn');
+        sampleBtn.classList.remove('hidden');
+        sampleBtn.classList.add('inline-flex');
+        renderAll();
+      }
+    }
+
+    function persistDemo() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.rawVotes));
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       PURE IN-MEMORY VIEW NAVIGATION (100% RELIABLE BACK BUTTON)
+    ========================================================================= */
+    function openDossier(companyName) {
+      const key = normalizeKey(companyName);
+      const companies = aggregateCompanies(state.rawVotes);
+      const target = companies.find((c) => c.key === key);
+      if (!target) return;
+
+      if (state.view === 'home') {
+        state.savedScrollY = window.scrollY || window.pageYOffset || 0;
+      }
+
+      state.activeCompanyId = target.key;
+      state.view = 'dossier';
+      hideSearchDropdown();
+      hideFifteenSecPopup(false);
+      renderAll();
+      window.scrollTo(0, 0);
+    }
+
+    function openInsights() {
+      if (state.view === 'home') {
+        state.savedScrollY = window.scrollY || window.pageYOffset || 0;
+      }
+      state.view = 'insights';
+      hideSearchDropdown();
+      hideFifteenSecPopup(false);
+      renderAll();
+      window.scrollTo(0, 0);
+    }
+
+    function goBackToDirectory(scrollTargetId = null) {
+      state.view = 'home';
+      state.activeCompanyId = null;
+      renderAll();
+      requestAnimationFrame(() => {
+        if (scrollTargetId) {
+          const el = document.getElementById(scrollTargetId);
+          if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+        }
+        window.scrollTo(0, state.savedScrollY || 0);
+      });
+    }
+
+    /* =========================================================================
+       MASTER RENDER
+    ========================================================================= */
+    function renderAll() {
+      const companies = aggregateCompanies(state.rawVotes);
+
+      document.getElementById('mainTopBar').classList.toggle('hidden', state.view === 'dossier');
+      document.getElementById('homeView').classList.toggle('hidden', state.view !== 'home');
+      document.getElementById('dossierView').classList.toggle('hidden', state.view !== 'dossier');
+      document.getElementById('insightsView').classList.toggle('hidden', state.view !== 'insights');
+
+      // Update Desktop & Mobile Nav Active States
+      const setNavPill = (el, active) => {
+        if (!el) return;
+        if (active) {
+          el.classList.add('bg-[#1A1A1D]', 'text-white', 'shadow-sm');
+          el.classList.remove('text-[#52525B]', 'hover:text-[#111113]');
+        } else {
+          el.classList.remove('bg-[#1A1A1D]', 'text-white', 'shadow-sm');
+          el.classList.add('text-[#52525B]', 'hover:text-[#111113]');
+        }
+      };
+
+      setNavPill(document.getElementById('navTabDirectory'), state.view === 'home');
+      setNavPill(document.getElementById('navTabHowItWorks'), false);
+      setNavPill(document.getElementById('navTabInsights'), state.view === 'insights');
+      setNavPill(document.getElementById('mobTabDirectory'), state.view === 'home');
+      setNavPill(document.getElementById('mobTabInsights'), state.view === 'insights');
+
+      if (state.view === 'home') {
+        updateDirectorySummary(companies);
+        renderFilterBar(companies);
+        renderFolderGrid(companies);
+      } else if (state.view === 'dossier') {
+        renderDossier(companies);
+      } else if (state.view === 'insights') {
+        renderInsights(companies);
+      }
+    }
+
+    function updateDirectorySummary(companies) {
+      const badge = document.getElementById('directorySummaryBadge');
+      if (state.isLiveMode && state.rawVotes.length < CONFIG.MIN_LIVE_COUNT) {
+        badge.textContent = `${companies.length} ${companies.length === 1 ? 'company' : 'companies'}`;
+      } else {
+        badge.textContent = `${companies.length} companies · ${state.rawVotes.length} receipts`;
+      }
+    }
+
+    /* =========================================================================
+       SUBSTANTIAL FILTER MENU BAR (WITH LIVE COUNT BADGES)
+    ========================================================================= */
+    function renderFilterBar(allCompanies) {
+      const bar = document.getElementById('directoryFilterBar');
+      bar.innerHTML = DIRECTORY_FILTERS.map((f) => {
+        const active = state.activeFilter === f.id;
+        const count = allCompanies.filter((c) => matchesFilter(c, f.id)).length;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${active}"
+            data-filter="${f.id}"
+            class="inline-flex items-center gap-2 px-[22px] py-[12px] rounded-[12px] text-[14.5px] font-semibold transition whitespace-nowrap ${
+              active
+                ? 'bg-[#1A1A1D] text-white shadow-[0_6px_16px_-4px_rgba(17,17,19,0.28)]'
+                : 'text-[#52525B] hover:text-[#111113] hover:bg-[#F7F6F2]'
+            }"
+          >
+            <span>${escapeHTML(f.label)}</span>
+            <span class="px-2 py-0.5 rounded-full text-[11.5px] font-bold tabular-nums ${
+              active ? 'bg-white/15 text-white' : 'bg-[#F1EFE9] text-[#71717A]'
+            }">
+              ${count}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       INSTANT LIVE SEARCH DROPDOWN
+    ========================================================================= */
+    function renderSearchDropdown(query) {
+      const dropdown = document.getElementById('searchDropdown');
+      const q = query.trim();
+      if (!q) {
+        dropdown.classList.add('hidden');
+        dropdown.innerHTML = '';
+        return;
+      }
+
+      const companies = aggregateCompanies(state.rawVotes);
+      const matches = companies
+        .filter((c) => c.name.toLowerCase().includes(q.toLowerCase()))
+        .sort((a, b) => b.total - a.total)
+        .slice(0, 5);
+
+      const exactMatch = companies.some((c) => normalizeKey(c.name) === normalizeKey(q));
+
+      // Point 1: Zero-Result Search State inside Dropdown
+      if (matches.length === 0) {
+        dropdown.innerHTML = `
+          <div class="p-4 text-left">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <p class="text-[13px] font-medium text-[#52525B]">
+                No receipts for <strong class="text-[#111113]">${escapeHTML(q)}</strong> yet. Worked or interviewed there?
+              </p>
+              <span class="shrink-0 px-2.5 py-0.5 rounded-full bg-[#F7F6F2] border border-black/[0.08] text-[11px] font-bold text-[#52525B]">
+                5 taps · 0 typing
+              </span>
+            </div>
+            <p class="text-[16px] font-bold text-[#111113] mb-3.5">
+              Your <em class="em-contrast">15-second</em> vote saves the next applicant <em class="em-contrast">weeks</em>.
+            </p>
+            <button
+              type="button"
+              data-prefill-company="${escapeHTML(q)}"
+              class="btn-graphite w-full py-2.5 px-4 rounded-[12px] text-[13.5px] font-semibold text-center"
+            >
+              + Start this folder
+            </button>
+          </div>
+        `;
+        dropdown.classList.remove('hidden');
+        return;
+      }
+
+      let html = matches
+        .map((c) => {
+          const pal = getCompanyPalette(c);
+          const paidStr = c.paidInFullPct !== null ? `${c.paidInFullPct}% Paid` : `${c.ghostedPct}% Ghosted`;
+          return `
+            <button
+              type="button"
+              data-open-company="${escapeHTML(c.name)}"
+              class="w-full px-4 py-3 rounded-[14px] hover:bg-[#F7F6F2] hover:translate-x-0.5 flex items-center justify-between gap-3 text-left transition-all duration-150"
+            >
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${pal.dot};"></span>
+                <div class="min-w-0">
+                  <p class="font-semibold text-[15px] text-[#111113] truncate">${escapeHTML(c.name)}</p>
+                  <p class="text-xs text-[#71717A] tabular-nums">${escapeHTML(c.typicalPay)} · ${c.total} ${c.total === 1 ? 'Receipt' : 'Receipts'}</p>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-[#F7F6F2] text-xs font-bold text-[#111113] shrink-0 tabular-nums">
+                ${escapeHTML(paidStr)}
+              </span>
+            </button>
+          `;
+        })
+        .join('');
+
+      if (!exactMatch) {
+        html += `
+          <button
+            type="button"
+            data-prefill-company="${escapeHTML(q)}"
+            class="btn-graphite w-full mt-1.5 px-4 py-3 rounded-[14px] flex items-center justify-between gap-2 text-left"
+          >
+            <span class="text-xs sm:text-[13.5px] font-semibold truncate">+ Log first receipt for "${escapeHTML(q)}"</span>
+            <span class="text-xs text-white/75 shrink-0">15s →</span>
+          </button>
+        `;
+      }
+
+      dropdown.innerHTML = html;
+      dropdown.classList.remove('hidden');
+    }
+
+    function hideSearchDropdown() {
+      document.getElementById('searchDropdown').classList.add('hidden');
+    }
+
+    /* =========================================================================
+       3-COLUMN TACTILE FOLDER CARDS GRID
+    ========================================================================= */
+    function renderFolderGrid(allCompanies) {
+      const grid = document.getElementById('folderGrid');
+      const empty = document.getElementById('emptyState');
+
+      const q = state.searchQuery.trim().toLowerCase();
+
+      let filtered = allCompanies.filter((c) => {
+        if (q && !c.name.toLowerCase().includes(q)) return false;
+        return matchesFilter(c, state.activeFilter);
+      });
+
+      filtered = getSortedCompanies(filtered);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        const rawQ = state.searchQuery.trim();
+        document.getElementById('emptyStateSub').innerHTML = rawQ
+          ? `No receipts for <strong class="text-[#111113]">${escapeHTML(rawQ)}</strong> yet. Worked or interviewed there?`
+          : 'No companies match this filter yet. Worked or interviewed somewhere?';
+        const btn = document.getElementById('emptyStateAddBtn');
+        btn.textContent = rawQ ? '+ Start this folder' : '+ Drop a Receipt';
+        btn.dataset.prefillCompany = rawQ;
+        return;
+      }
+
+      empty.classList.add('hidden');
+
+      let cardsHTML = filtered
+        .map((c, idx) => {
+          const pal = getCompanyPalette(c);
+          const heroMetric = c.paidInFullPct !== null ? `${c.paidInFullPct}% Paid` : `${c.ghostedPct}% Ghosted`;
+          const shortVibe = getShortVibe(c.dominantVibe);
+
+          return `
+            <article
+              data-open-company="${escapeHTML(c.name)}"
+              role="button"
+              tabindex="0"
+              class="folder-frame card-stagger"
+              style="--i: ${idx};"
+              aria-label="Open ${escapeHTML(c.name)} company folder"
+            >
+              <div class="folder-inner">
+                <!-- Top Atmospheric Non-Repeating Gradient Window -->
+                <div class="folder-glow" style="background: ${pal.gradient};"></div>
+
+                <!-- 3 Fanned Crisp White Peeking Receipt Sheets -->
+                <div class="receipt-sheet receipt-sheet-1" aria-hidden="true">
+                  <div class="sheet-line w-3/4"></div>
+                  <div class="sheet-line w-1/2"></div>
+                  <div class="sheet-line w-2/3"></div>
+                </div>
+                <div class="receipt-sheet receipt-sheet-2" aria-hidden="true">
+                  <div class="sheet-line w-4/5"></div>
+                  <div class="sheet-line w-3/5"></div>
+                  <div class="sheet-line w-1/2"></div>
+                </div>
+                <div class="receipt-sheet receipt-sheet-3" aria-hidden="true">
+                  <div class="sheet-line w-3/4"></div>
+                  <div class="sheet-line w-2/3"></div>
+                </div>
+
+                <!-- Frosted Status Badge Top-Right -->
+                <div class="absolute top-3.5 right-3.5 z-10">
+                  <span class="folder-status-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11.5px] font-semibold text-white">
+                    <span class="w-1.5 h-1.5 rounded-full" style="background-color: ${pal.ring};"></span>
+                    <span>${escapeHTML(pal.label)}</span>
+                  </span>
+                </div>
+
+                <!-- Lower Sculpted Matte Graphite Folder Pocket -->
+                <div class="folder-pocket">
+                  <svg
+                    class="absolute inset-0 w-full h-full pointer-events-none"
+                    viewBox="0 0 360 175"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M0 10 L148 10 C164 10 174 42 196 42 L360 42 L360 175 L0 175 Z"
+                      fill="#1B1B1E"
+                    />
+                    <path
+                      d="M0 10.5 L148 10.5 C164 10.5 174 42.5 196 42.5 L360 42.5"
+                      fill="none"
+                      stroke="rgba(255,255,255,0.12)"
+                      stroke-width="1.2"
+                    />
+                  </svg>
+
+                  <div class="relative z-10 h-full flex flex-col justify-between px-5 pt-6 pb-5">
+                    <div class="min-w-0 max-w-[82%]">
+                      <h3 class="text-[20px] font-bold text-white leading-snug tracking-[-0.015em] truncate">
+                        ${escapeHTML(c.name)}
+                      </h3>
+                      <p class="mt-1 text-[13.5px] font-medium text-white/60 truncate">
+                        ${escapeHTML(c.typicalPay)} · ${escapeHTML(shortVibe)}
+                      </p>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 pt-2">
+                      <div class="inline-flex items-center gap-2 tabular-nums">
+                        <span class="w-2 h-2 rounded-full shrink-0" style="background-color: ${pal.dot};"></span>
+                        <span class="text-[17px] font-bold text-white tracking-[-0.01em]">
+                          ${escapeHTML(heroMetric)}
+                        </span>
+                      </div>
+
+                      <div class="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-white/75 tabular-nums">
+                        <svg class="w-4 h-4 opacity-75" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M7 3h10a1 1 0 011 1v17l-3-2-3 2-3-2-3 2V4a1 1 0 011-1z" />
+                        </svg>
+                        <span>${c.total} ${c.total === 1 ? 'Receipt' : 'Receipts'}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      // Final Symmetrical "+ Add a Company Folder" Card when showing All / unfiltered
+      if (state.activeFilter === 'all' && !q) {
+        cardsHTML += `
+          <button
+            type="button"
+            data-prefill-company=""
+            class="add-folder-card card-stagger p-7 flex flex-col items-center justify-center text-center group"
+            style="--i: ${filtered.length};"
+          >
+            <span class="add-plus-badge w-12 h-12 rounded-2xl bg-[#1A1A1D] text-white flex items-center justify-center text-2xl font-light mb-4 shadow-sm">
+              +
+            </span>
+            <span class="text-[17px] font-bold text-[#111113] mb-1.5">
+              Add a Company Folder
+            </span>
+            <span class="text-[13.5px] text-[#71717A] max-w-[230px] leading-relaxed">
+              Don’t see your company? Create its anonymous folder in 15 seconds.
+            </span>
+          </button>
+        `;
+      }
+
+      grid.innerHTML = cardsHTML;
+    }
+
+    /* =========================================================================
+       EDITORIAL COMPANY DOSSIER VIEW
+    ========================================================================= */
+    function renderDossier(allCompanies) {
+      const sorted = getSortedCompanies(allCompanies);
+      const idx = sorted.findIndex((c) => c.key === state.activeCompanyId);
+      if (idx === -1) {
+        goBackToDirectory();
+        return;
+      }
+
+      const c = sorted[idx];
+      const prevCompany = sorted[(idx - 1 + sorted.length) % sorted.length];
+      const nextCompany = sorted[(idx + 1) % sorted.length];
+      const pal = getCompanyPalette(c);
+
+      document.getElementById('dossierPrevBtn').dataset.stepCompany = prevCompany.name;
+      document.getElementById('dossierNextBtn').dataset.stepCompany = nextCompany.name;
+      document.getElementById('dossierShareBtn').dataset.shareCompany = c.name;
+
+      const ringRadius = 46;
+      const ringCircumference = 2 * Math.PI * ringRadius;
+      const ringPct = c.paidInFullPct !== null ? c.paidInFullPct : 0;
+      const ringOffset = ringCircumference - (ringPct / 100) * ringCircumference;
+      const ringCenterVal = c.paidInFullPct !== null ? `${c.paidInFullPct}%` : '—';
+      const ringCenterLbl = c.paidInFullPct !== null ? 'Paid in Full' : 'Hiring Only';
+
+      const outcomeBarsHTML = c.outcomes
+        .map(
+          (o) => `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-[13px]">
+              <span class="font-semibold text-[#111113]">${escapeHTML(o.label)}</span>
+              <span class="text-[#52525B] tabular-nums">
+                <strong class="text-[#111113]">${o.pct}%</strong> (${o.count})
+              </span>
+            </div>
+            <div class="h-2 w-full rounded-full bg-[#F1EFE9] overflow-hidden">
+              <div class="poll-bar-fill h-full rounded-full" style="width: ${o.pct}%; background-color: ${getOutcomeColor(o.label)};"></div>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      const envBarsHTML = c.envNonZero
+        .map(
+          (e) => `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-[13px]">
+              <span class="font-semibold text-[#111113]">${escapeHTML(e.label)}</span>
+              <span class="text-[#52525B] tabular-nums">
+                <strong class="text-[#111113]">${e.pct}%</strong> (${e.count})
+              </span>
+            </div>
+            <div class="h-2 w-full rounded-full bg-[#F1EFE9] overflow-hidden">
+              <div class="poll-bar-fill h-full rounded-full bg-[#1A1A1D]" style="width: ${e.pct}%;"></div>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      const splitBarHTML = c.payoutSplit
+        .map((s) => `<div style="width: ${s.pct}%; background-color: ${s.color};" title="${escapeHTML(s.label)}: ${s.pct}%"></div>`)
+        .join('');
+
+      const splitLegendHTML = c.payoutSplit
+        .map(
+          (s) => `
+          <span class="inline-flex items-center gap-1.5 text-xs font-medium text-[#52525B] tabular-nums">
+            <span class="w-2 h-2 rounded-full" style="background-color: ${s.color};"></span>
+            <span>${escapeHTML(s.label)} <strong class="text-[#111113]">${s.pct}%</strong></span>
+          </span>
+        `
+        )
+        .join('');
+
+      document.getElementById('dossierContent').innerHTML = `
+        <div class="max-w-[1000px] mx-auto px-5 sm:px-8 pt-6 sm:pt-10">
+          <div class="relative">
+            <!-- LOWER CRISP WHITE SHEET -->
+            <div class="bg-white rounded-[28px] border border-black/[0.08] shadow-[0_24px_56px_-18px_rgba(17,17,19,0.12)] md:mt-[228px]">
+              <!-- UPPER SPLIT-PLANE ZONE -->
+              <div class="px-6 sm:px-10 md:px-12 pt-8 md:pt-0">
+                <div class="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-8 md:gap-12 items-start">
+
+                  <!-- LEFT: FLOATING HARDCOVER DOSSIER CARD -->
+                  <div class="flex justify-center md:justify-start md:-mt-[228px]">
+                    <div
+                      class="dossier-hardcover p-6 pl-7 flex flex-col justify-between text-white shrink-0"
+                      style="background-image: ${pal.coverGlow};"
+                    >
+                      <div class="relative z-10 flex items-center justify-between gap-2">
+                        <span class="w-9 h-9 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-xs font-bold">
+                          ${escapeHTML(getCompanyInitials(c.name))}
+                        </span>
+                        <span class="folder-status-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold">
+                          <span class="w-1.5 h-1.5 rounded-full" style="background-color: ${pal.ring};"></span>
+                          <span>${escapeHTML(pal.label)}</span>
+                        </span>
+                      </div>
+
+                      <!-- Circular SVG Paid-in-Full Ring Gauge -->
+                      <div class="relative z-10 flex flex-col items-center justify-center my-2">
+                        <div class="relative w-[124px] h-[124px] flex items-center justify-center">
+                          <svg class="w-full h-full -rotate-90" viewBox="0 0 112 112" aria-hidden="true">
+                            <circle cx="56" cy="56" r="${ringRadius}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="7" />
+                            <circle
+                              cx="56" cy="56" r="${ringRadius}"
+                              fill="none"
+                              stroke="${pal.ring}"
+                              stroke-width="7"
+                              stroke-linecap="round"
+                              stroke-dasharray="${ringCircumference}"
+                              stroke-dashoffset="${ringOffset}"
+                            />
+                          </svg>
+                          <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                            <span class="font-bold text-[28px] leading-none tracking-[-0.03em] text-white tabular-nums">
+                              ${escapeHTML(ringCenterVal)}
+                            </span>
+                            <span class="mt-1 text-[10px] font-medium uppercase tracking-[0.07em] text-white/65">
+                              ${escapeHTML(ringCenterLbl)}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="relative z-10 pt-3 border-t border-white/10">
+                        <p class="text-xs font-semibold text-white truncate">${escapeHTML(c.name)}</p>
+                        <p class="text-[11px] text-white/60 tabular-nums mt-0.5">
+                          Updated ${escapeHTML(c.latestQuarter)}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- RIGHT: UPPER PLANE TITLE + LOWER ACTION STRIP -->
+                  <div class="flex flex-col md:-mt-[228px]">
+                    <div class="pb-8 md:pb-[52px] md:min-h-[228px] flex flex-col justify-end">
+                      <div class="flex flex-wrap items-center gap-2.5 mb-2.5">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-black/[0.08] text-xs font-semibold text-[#111113]">
+                          <span class="w-2 h-2 rounded-full" style="background-color: ${pal.dot};"></span>
+                          ${escapeHTML(pal.label)}
+                        </span>
+                        <span class="text-xs font-medium text-[#71717A] tabular-nums">
+                          ${c.total} ${c.total === 1 ? 'Receipt' : 'Receipts'} · Updated ${escapeHTML(c.latestQuarter)}
+                        </span>
+                      </div>
+                      <h1 class="font-serif text-[42px] sm:text-[54px] leading-[1.02] tracking-[-0.02em] text-[#111113]">
+                        ${escapeHTML(c.name)}
+                      </h1>
+                    </div>
+
+                    <div class="pt-6 md:pt-8 pb-7 border-b border-black/[0.07] flex flex-col gap-6">
+                      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                          <p class="text-[11px] font-bold uppercase tracking-[0.08em] text-[#71717A]">Typical Monthly Pay</p>
+                          <p class="mt-1 text-[15px] font-bold text-[#111113]">${escapeHTML(c.typicalPay)}</p>
+                        </div>
+                        <div>
+                          <p class="text-[11px] font-bold uppercase tracking-[0.08em] text-[#71717A]">Payout Timing</p>
+                          <p class="mt-1 text-[15px] font-bold text-[#111113]">${escapeHTML(c.payoutTiming)}</p>
+                        </div>
+                        <div>
+                          <p class="text-[11px] font-bold uppercase tracking-[0.08em] text-[#71717A]">Dominant Vibe</p>
+                          <p class="mt-1 text-[15px] font-bold text-[#111113]">${escapeHTML(c.dominantVibe)}</p>
+                        </div>
+                      </div>
+
+                      <div>
+                        <button
+                          type="button"
+                          data-prefill-company="${escapeHTML(c.name)}"
+                          class="btn-graphite px-6 py-3 rounded-full text-[13.5px] font-semibold inline-flex items-center gap-2"
+                        >
+                          <span>Add your vote</span>
+                          <span aria-hidden="true">↗</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- LOWER WHITE SHEET: 2-COLUMN BREAKDOWN -->
+              <div class="px-6 sm:px-10 md:px-12 py-9 sm:py-11">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12">
+                  <div>
+                    <h2 class="text-xs font-bold uppercase tracking-[0.09em] text-[#71717A] mb-5">
+                      Experience &amp; Outcomes
+                    </h2>
+                    <div class="space-y-4">${outcomeBarsHTML}</div>
+                  </div>
+
+                  <div class="space-y-8 md:pl-8 md:border-l md:border-black/[0.07]">
+                    <div>
+                      <h2 class="text-xs font-bold uppercase tracking-[0.09em] text-[#71717A] mb-5">
+                        Work Environment
+                      </h2>
+                      <div class="space-y-4">${envBarsHTML}</div>
+                    </div>
+
+                    <div class="pt-6 border-t border-black/[0.07]">
+                      <h3 class="text-xs font-bold uppercase tracking-[0.09em] text-[#71717A] mb-3">
+                        Payout Split
+                      </h3>
+                      <div class="h-2.5 w-full rounded-full bg-[#F1EFE9] overflow-hidden flex gap-0.5 mb-3">
+                        ${splitBarHTML}
+                      </div>
+                      <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                        ${splitLegendHTML}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- POINT 2: RECIPROCITY TRIGGER INSIDE DOSSIER -->
+                <div class="mt-10 pt-8 border-t border-black/[0.07]">
+                  <div class="editorial-tile rounded-[20px] !bg-[#F7F6F2] px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white border border-black/[0.08] text-[11px] font-bold text-[#52525B] mb-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+                        5 taps · 0 typing
+                      </span>
+                      <p class="text-[16px] sm:text-[17px] font-bold text-[#111113] leading-snug">
+                        Found this helpful? Your <em class="em-contrast">15-second</em> vote saves the next applicant <em class="em-contrast">weeks</em>.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      data-prefill-company="${escapeHTML(c.name)}"
+                      class="btn-graphite px-5 py-3 rounded-full text-[13.5px] font-semibold whitespace-nowrap shrink-0"
+                    >
+                      + Add your vote for ${escapeHTML(c.name)} ↗
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       INSIGHTS VIEW
+    ========================================================================= */
+    function renderInsights() {
+      const votes = state.rawVotes;
+      const total = votes.length || 1;
+
+      document.getElementById('insightsSubline').textContent =
+        `Aggregate snapshot across ${votes.length} anonymous receipts on pay reliability, ghosting, and work culture.`;
+
+      const nonGhosted = votes.filter(
+        (v) =>
+          v.actuallyPaid !== 'N/A (Ghosted)' &&
+          v.outcome !== 'Ghosted After Task' &&
+          v.outcome !== 'Ghosted After Interview'
+      );
+      const paidFullRate = nonGhosted.length
+        ? Math.round((nonGhosted.filter((v) => v.actuallyPaid === 'Full').length / nonGhosted.length) * 100)
+        : 0;
+
+      const ghostedPostTaskRate = Math.round(
+        (votes.filter((v) => v.outcome === 'Ghosted After Task').length / total) * 100
+      );
+
+      const commonPay = getMode(votes.map((v) => v.promisedPay)) || '—';
+
+      const nonHiring = votes.filter((v) => v.environment !== 'Hiring Stage Only');
+      const healthyRate = nonHiring.length
+        ? Math.round((nonHiring.filter((v) => v.environment === 'Healthy & Supportive').length / nonHiring.length) * 100)
+        : 0;
+
+      document.getElementById('insightsKpiGrid').innerHTML = [
+        { label: 'Overall Paid-in-Full Rate', value: `${paidFullRate}%`, sub: 'Among non-ghosted roles', color: '#047857' },
+        { label: 'Ghosted Post-Task Rate', value: `${ghostedPostTaskRate}%`, sub: 'Of all logged receipts', color: '#BE123C' },
+        { label: 'Most Common Pay Bracket', value: commonPay, sub: 'Top monthly bracket', color: '#111113' },
+        { label: 'Healthy Vibe Rate', value: `${healthyRate}%`, sub: 'Among worked roles', color: '#1D4ED8' },
+      ]
+        .map(
+          (k, idx) => `
+          <div class="editorial-tile card-stagger rounded-[22px] p-6" style="--i: ${idx};">
+            <p class="text-[11px] font-bold uppercase tracking-[0.08em] text-[#71717A] mb-2">${escapeHTML(k.label)}</p>
+            <p class="font-serif text-[40px] leading-none tracking-tight tabular-nums" style="color: ${k.color};">
+              ${escapeHTML(k.value)}
+            </p>
+            <p class="text-xs text-[#52525B] mt-2">${escapeHTML(k.sub)}</p>
+          </div>
+        `
+        )
+        .join('');
+
+      // Outcome Distribution
+      const outcomeDist = OPTIONS.outcome
+        .map((o) => {
+          const count = votes.filter((v) => v.outcome === o.label).length;
+          return { label: o.label, count, pct: Math.round((count / total) * 100), color: o.dot };
+        })
+        .sort((a, b) => b.count - a.count);
+
+      document.getElementById('insightsOutcomeBars').innerHTML = outcomeDist
+        .map(
+          (o) => `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-[13px]">
+              <span class="font-semibold text-[#111113]">${escapeHTML(o.label)}</span>
+              <span class="text-[#52525B] tabular-nums"><strong class="text-[#111113]">${o.pct}%</strong> (${o.count})</span>
+            </div>
+            <div class="h-2 w-full rounded-full bg-[#F1EFE9] overflow-hidden">
+              <div class="poll-bar-fill h-full rounded-full" style="width: ${o.pct}%; background-color: ${o.color};"></div>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      // Environment Distribution
+      const envDist = OPTIONS.environment
+        .map((label) => {
+          const count = votes.filter((v) => v.environment === label).length;
+          return { label, count, pct: Math.round((count / total) * 100) };
+        })
+        .sort((a, b) => b.count - a.count);
+
+      document.getElementById('insightsEnvBars').innerHTML = envDist
+        .map(
+          (e) => `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-[13px]">
+              <span class="font-semibold text-[#111113]">${escapeHTML(e.label)}</span>
+              <span class="text-[#52525B] tabular-nums"><strong class="text-[#111113]">${e.pct}%</strong> (${e.count})</span>
+            </div>
+            <div class="h-2 w-full rounded-full bg-[#F1EFE9] overflow-hidden">
+              <div class="poll-bar-fill h-full rounded-full bg-[#1A1A1D]" style="width: ${e.pct}%;"></div>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    /* =========================================================================
+       2-STEP "DROP A RECEIPT" MODAL + FLOATING 15-SECOND POP-UP
+    ========================================================================= */
+    function showFifteenSecPopup() {
+      if (state.popupDismissed || state.popupVisible || state.view !== 'home') return;
+      const modalOpen = !document.getElementById('receiptModal').classList.contains('hidden');
+      const reviewOpen = !document.getElementById('reviewModal').classList.contains('hidden');
+      if (modalOpen || reviewOpen) return;
+
+      const popup = document.getElementById('fifteenSecPopup');
+      if (!popup) return;
+      state.popupVisible = true;
+      popup.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        popup.classList.remove('opacity-0', 'translate-y-5');
+        popup.classList.add('opacity-100', 'translate-y-0');
+      });
+    }
+
+    function hideFifteenSecPopup(dismissPermanently = false) {
+      if (dismissPermanently) state.popupDismissed = true;
+      state.popupVisible = false;
+      const popup = document.getElementById('fifteenSecPopup');
+      if (!popup) return;
+      popup.classList.add('opacity-0', 'translate-y-5');
+      popup.classList.remove('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        if (!state.popupVisible) popup.classList.add('hidden');
+      }, 320);
+    }
+
+    function scheduleFifteenSecPopup() {
+      clearTimeout(state.popupTimer);
+      state.popupTimer = setTimeout(() => {
+        showFifteenSecPopup();
+      }, 5500);
+    }
+
+    function openReceiptModal(prefillCompany = '') {
+      hideSearchDropdown();
+      hideFifteenSecPopup(false);
+      state.modalStep = 1;
+      state.voteStartTime = Date.now();
+      state.form = {
+        company: prefillCompany || '',
+        outcome: '',
+        promisedPay: '',
+        actuallyPaid: '',
+        delayTimeline: '',
+        environment: '',
+      };
+
+      const input = document.getElementById('modalCompanyInput');
+      input.value = state.form.company;
+      document.getElementById('step2AutoHint').classList.add('hidden');
+      document.getElementById('modalConfirmState').classList.add('hidden');
+
+      updateModalAccent();
+      renderModalStep();
+      updateModalAutocomplete(state.form.company);
+
+      document.getElementById('receiptModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      if (!prefillCompany) setTimeout(() => input.focus(), 80);
+    }
+
+    function closeReceiptModal() {
+      document.getElementById('receiptModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function updateModalAccent() {
+      const bar = document.getElementById('modalAccentBar');
+      const found = OPTIONS.outcome.find((o) => o.label === state.form.outcome);
+      bar.style.background = found ? found.accent : 'linear-gradient(90deg, #1A1A1D, #52525B)';
+    }
+
+    function updateModalAutocomplete(query) {
+      const container = document.getElementById('modalAutocompletePills');
+      const newBadge = document.getElementById('newFolderBadge');
+      const q = query.trim();
+
+      if (!q) {
+        container.classList.add('hidden');
+        container.innerHTML = '';
+        newBadge.classList.add('hidden');
+        return;
+      }
+
+      const companies = aggregateCompanies(state.rawVotes);
+      const exact = companies.find((c) => normalizeKey(c.name) === normalizeKey(q));
+      const matches = companies
+        .filter((c) => c.name.toLowerCase().includes(q.toLowerCase()))
+        .slice(0, 4);
+
+      newBadge.classList.toggle('hidden', Boolean(exact));
+
+      if (matches.length && !exact) {
+        container.innerHTML = matches
+          .map(
+            (c) => `
+            <button
+              type="button"
+              data-autocomplete-company="${escapeHTML(c.name)}"
+              class="modal-pill px-3 py-1 rounded-full text-xs font-semibold"
+            >
+              ${escapeHTML(c.name)}
+            </button>
+          `
+          )
+          .join('');
+        container.classList.remove('hidden');
+        container.classList.add('flex');
+      } else {
+        container.classList.add('hidden');
+        container.classList.remove('flex');
+      }
+    }
+
+    function renderModalStep() {
+      const step1El = document.getElementById('modalStep1');
+      const step2El = document.getElementById('modalStep2');
+      const badge = document.getElementById('modalStepBadge');
+
+      if (state.modalStep === 1) {
+        step1El.classList.remove('hidden');
+        step2El.classList.add('hidden');
+        badge.textContent = 'Step 1 of 2';
+
+        document.getElementById('modalOutcomePills').innerHTML = OPTIONS.outcome
+          .map((o) => {
+            const active = state.form.outcome === o.label;
+            return `
+              <button
+                type="button"
+                data-mfield="outcome"
+                data-mval="${escapeHTML(o.label)}"
+                class="modal-pill ${active ? 'active' : ''} inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold"
+              >
+                <span class="w-2 h-2 rounded-full" style="background-color: ${o.dot};"></span>
+                <span>${escapeHTML(o.label)}</span>
+              </button>
+            `;
+          })
+          .join('');
+
+        document.getElementById('modalNextBtn').disabled = !(state.form.company.trim() && state.form.outcome);
+      } else {
+        step1El.classList.add('hidden');
+        step2El.classList.remove('hidden');
+        badge.textContent = 'Step 2 of 2';
+
+        document.getElementById('step2SummaryCompany').textContent = formatCompanyName(state.form.company);
+        document.getElementById('step2SummaryOutcome').textContent = state.form.outcome;
+
+        const renderGroup = (id, field, items) => {
+          document.getElementById(id).innerHTML = items
+            .map((item) => {
+              const active = state.form[field] === item;
+              return `
+                <button
+                  type="button"
+                  data-mfield="${field}"
+                  data-mval="${escapeHTML(item)}"
+                  class="modal-pill ${active ? 'active' : ''} px-3 py-1.5 rounded-full text-xs font-semibold"
+                >
+                  ${escapeHTML(item)}
+                </button>
+              `;
+            })
+            .join('');
+        };
+
+        renderGroup('modalPayPills', 'promisedPay', OPTIONS.promisedPay);
+        renderGroup('modalPaidPills', 'actuallyPaid', OPTIONS.actuallyPaid);
+        renderGroup('modalDelayPills', 'delayTimeline', OPTIONS.delayTimeline);
+        renderGroup('modalEnvPills', 'environment', OPTIONS.environment);
+
+        const ready = Boolean(
+          state.form.promisedPay &&
+          state.form.actuallyPaid &&
+          state.form.delayTimeline &&
+          state.form.environment
+        );
+        document.getElementById('modalSubmitBtn').disabled = !ready;
+      }
+    }
+
+    async function submitReceipt() {
+      const formattedName = formatCompanyName(state.form.company);
+      const existing = state.rawVotes.find((v) => normalizeKey(v.company) === normalizeKey(formattedName));
+      const finalName = existing ? existing.company : formattedName;
+
+      const payload = {
+        company: finalName,
+        outcome: state.form.outcome,
+        promisedPay: state.form.promisedPay,
+        actuallyPaid: state.form.actuallyPaid,
+        delayTimeline: state.form.delayTimeline,
+        environment: state.form.environment,
+        quarter: getCurrentQuarter(),
+      };
+
+      if (CONFIG.APPS_SCRIPT_URL && CONFIG.APPS_SCRIPT_URL.trim()) {
+        try {
+          fetch(CONFIG.APPS_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload),
+          }).catch((err) => {
+            console.error('Apps Script POST error:', err);
+          });
+        } catch (err) {
+          console.error('Apps Script POST error:', err);
+        }
+      }
+
+      state.rawVotes.push(payload);
+      if (!state.isLiveMode) persistDemo();
+
+      // Point 5: Real Elapsed Timer + Post-Vote Share Loop
+      const elapsed = Math.max(4, Math.min(99, Math.round((Date.now() - state.voteStartTime) / 1000)));
+      state.lastSubmittedCompany = finalName;
+
+      document.getElementById('modalStep1').classList.add('hidden');
+      document.getElementById('modalStep2').classList.add('hidden');
+      document.getElementById('modalStepBadge').textContent = 'Done';
+      document.getElementById('modalConfirmHeadline').innerHTML = `Logged in <em class="italic">${elapsed} seconds</em>.`;
+      document.getElementById('modalConfirmSub').innerHTML = `Your vote is now live in <strong class="text-[#111113]">${escapeHTML(finalName)}</strong>. Send Receipts to one friend who got ghosted.`;
+
+      const copyBtn = document.getElementById('modalCopyShareBtn');
+      copyBtn.textContent = 'Copy Share Link';
+      document.getElementById('modalOpenFolderBtn').textContent = `Open ${finalName} Folder →`;
+
+      document.getElementById('modalConfirmState').classList.remove('hidden');
+      renderAll();
+    }
+
+    /* =========================================================================
+       EVENT BINDINGS
+    ========================================================================= */
+    function bindEvents() {
+      // Top Navigation
+      document.getElementById('brandHomeBtn').addEventListener('click', () => {
+        if (state.view !== 'home') goBackToDirectory();
+        else window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('navTabDirectory').addEventListener('click', () => {
+        if (state.view !== 'home') goBackToDirectory('directorySection');
+        else document.getElementById('directorySection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      document.getElementById('navTabHowItWorks').addEventListener('click', () => {
+        if (state.view !== 'home') goBackToDirectory('how-it-works');
+        else document.getElementById('how-it-works').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      document.getElementById('navTabInsights').addEventListener('click', () => openInsights());
+      document.getElementById('mobTabDirectory').addEventListener('click', () => {
+        if (state.view !== 'home') goBackToDirectory();
+      });
+      document.getElementById('mobTabInsights').addEventListener('click', () => openInsights());
+
+      // Footer Nav
+      document.getElementById('footerDirectoryBtn').addEventListener('click', () => {
+        document.getElementById('directorySection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      document.getElementById('footerInsightsBtn').addEventListener('click', () => openInsights());
+      document.getElementById('footerDropBtn').addEventListener('click', () => openReceiptModal(''));
+
+      // Drop Receipt Modal Triggers
+      document.getElementById('navDropReceiptBtn').addEventListener('click', () => openReceiptModal(''));
+      document.getElementById('insightsDropBtn').addEventListener('click', () => openReceiptModal(''));
+
+      // Floating 15-Second Pop-up Controls
+      document.getElementById('closeFifteenPopupBtn').addEventListener('click', () => hideFifteenSecPopup(true));
+      document.getElementById('proceedFifteenPopupBtn').addEventListener('click', () => {
+        hideFifteenSecPopup(true);
+        openReceiptModal('');
+      });
+
+      window.addEventListener('scroll', () => {
+        if (state.view === 'home' && !state.popupDismissed && !state.popupVisible && window.scrollY >= 300) {
+          showFifteenSecPopup();
+        }
+      }, { passive: true });
+
+      // Post-Vote Share Loop Controls (Point 5)
+      document.getElementById('modalCopyShareBtn').addEventListener('click', (e) => {
+        const shareText = `Check who actually pays or ghosts before you apply — your 15-second vote saves the next applicant weeks. ${window.location.href}`;
+        copyTextToClipboard(shareText, 'Share link copied to clipboard.');
+        e.currentTarget.textContent = 'Copied to clipboard ✓';
+      });
+
+      document.getElementById('modalOpenFolderBtn').addEventListener('click', () => {
+        const target = state.lastSubmittedCompany;
+        closeReceiptModal();
+        if (target) openDossier(target);
+      });
+
+      // Sample Data Popover
+      const sampleBtn = document.getElementById('sampleDataBtn');
+      const samplePopover = document.getElementById('sampleDataPopover');
+      sampleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = !samplePopover.classList.contains('hidden');
+        samplePopover.classList.toggle('hidden', isOpen);
+        sampleBtn.setAttribute('aria-expanded', String(!isOpen));
+      });
+      document.getElementById('closeSamplePopoverBtn').addEventListener('click', () => {
+        samplePopover.classList.add('hidden');
+        sampleBtn.setAttribute('aria-expanded', 'false');
+      });
+      document.getElementById('resetDemoBtn').addEventListener('click', () => {
+        state.rawVotes = [...DEMO_SEED_VOTES];
+        persistDemo();
+        state.activeFilter = 'all';
+        state.searchQuery = '';
+        document.getElementById('heroSearchInput').value = '';
+        document.getElementById('clearSearchBtn').classList.add('hidden');
+        document.getElementById('searchSlashHint').classList.remove('hidden');
+        samplePopover.classList.add('hidden');
+        renderAll();
+        showToast('Sample data reset.');
+      });
+
+      // Hero Search Bar
+      const searchInput = document.getElementById('heroSearchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const slashHint = document.getElementById('searchSlashHint');
+
+      const executeSearch = () => {
+        const q = state.searchQuery.trim().toLowerCase();
+        hideSearchDropdown();
+        if (q) {
+          const exact = aggregateCompanies(state.rawVotes).find((c) => c.name.toLowerCase() === q);
+          if (exact) { openDossier(exact.name); return; }
+        }
+        document.getElementById('directorySection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+
+      searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        const hasVal = Boolean(state.searchQuery.trim());
+        clearSearchBtn.classList.toggle('hidden', !hasVal);
+        clearSearchBtn.classList.toggle('flex', hasVal);
+        slashHint.classList.toggle('sm:inline-flex', !hasVal);
+        slashHint.classList.toggle('hidden', hasVal);
+        renderSearchDropdown(state.searchQuery);
+        renderFolderGrid(aggregateCompanies(state.rawVotes));
+      });
+
+      searchInput.addEventListener('focus', () => {
+        if (state.searchQuery.trim()) renderSearchDropdown(state.searchQuery);
+      });
+
+      searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); executeSearch(); }
+      });
+
+      document.getElementById('heroSearchSubmitBtn').addEventListener('click', executeSearch);
+
+      clearSearchBtn.addEventListener('click', () => {
+        state.searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        clearSearchBtn.classList.remove('flex');
+        slashHint.classList.add('sm:inline-flex');
+        slashHint.classList.remove('hidden');
+        hideSearchDropdown();
+        renderFolderGrid(aggregateCompanies(state.rawVotes));
+        searchInput.focus();
+      });
+
+      // Sort Select
+      document.getElementById('sortSelect').addEventListener('change', (e) => {
+        state.sortBy = e.target.value;
+        renderFolderGrid(aggregateCompanies(state.rawVotes));
+      });
+
+      // Back Buttons (Pure In-Memory State)
+      document.getElementById('dossierBackBtn').addEventListener('click', () => goBackToDirectory());
+      document.getElementById('insightsBackBtn').addEventListener('click', () => goBackToDirectory());
+
+      // Dossier Stepper & Share
+      document.getElementById('dossierPrevBtn').addEventListener('click', (e) => {
+        if (e.currentTarget.dataset.stepCompany) openDossier(e.currentTarget.dataset.stepCompany);
+      });
+      document.getElementById('dossierNextBtn').addEventListener('click', (e) => {
+        if (e.currentTarget.dataset.stepCompany) openDossier(e.currentTarget.dataset.stepCompany);
+      });
+      document.getElementById('dossierShareBtn').addEventListener('click', (e) => {
+        const name = e.currentTarget.dataset.shareCompany;
+        const c = aggregateCompanies(state.rawVotes).find((x) => x.name === name);
+        if (!c) return;
+        const paidStr = c.paidInFullPct !== null ? `${c.paidInFullPct}% Paid in Full` : `${c.ghostedPct}% Ghosted`;
+        const summary = `${c.name} on Receipts — ${paidStr} · Typical Pay: ${c.typicalPay} · Timing: ${c.payoutTiming} · Vibe: ${c.dominantVibe} (${c.total} anonymous receipts)`;
+        copyTextToClipboard(summary, 'Share summary copied.');
+      });
+
+      // Modal Controls
+      document.getElementById('closeReceiptModalBtn').addEventListener('click', closeReceiptModal);
+      document.getElementById('receiptModal').addEventListener('click', (e) => {
+        if (e.target.id === 'receiptModal') closeReceiptModal();
+      });
+
+      document.getElementById('modalCompanyInput').addEventListener('input', (e) => {
+        state.form.company = e.target.value;
+        updateModalAutocomplete(state.form.company);
+        renderModalStep();
+      });
+
+      document.getElementById('modalNextBtn').addEventListener('click', () => {
+        state.modalStep = 2;
+        renderModalStep();
+      });
+      document.getElementById('modalEditStep1Btn').addEventListener('click', () => {
+        state.modalStep = 1;
+        renderModalStep();
+      });
+      document.getElementById('modalBackStep1Btn').addEventListener('click', () => {
+        state.modalStep = 1;
+        renderModalStep();
+      });
+      document.getElementById('modalSubmitBtn').addEventListener('click', submitReceipt);
+
+      // Modal Delegated Clicks
+      document.getElementById('receiptModal').addEventListener('click', (e) => {
+        const acBtn = e.target.closest('button[data-autocomplete-company]');
+        if (acBtn) {
+          const name = acBtn.dataset.autocompleteCompany;
+          state.form.company = name;
+          document.getElementById('modalCompanyInput').value = name;
+          updateModalAutocomplete(name);
+          renderModalStep();
+          return;
+        }
+
+        const pill = e.target.closest('button[data-mfield]');
+        if (!pill) return;
+        const field = pill.dataset.mfield;
+        const val = pill.dataset.mval;
+        state.form[field] = val;
+
+        if (field === 'outcome') {
+          updateModalAccent();
+          if (val === 'Ghosted After Task' || val === 'Ghosted After Interview') {
+            state.form.actuallyPaid = 'N/A (Ghosted)';
+            state.form.delayTimeline = 'On Time / N/A';
+            state.form.environment = 'Hiring Stage Only';
+            document.getElementById('step2AutoHint').classList.remove('hidden');
+          } else {
+            document.getElementById('step2AutoHint').classList.add('hidden');
+          }
+        } else if (field === 'actuallyPaid' || field === 'delayTimeline' || field === 'environment') {
+          document.getElementById('step2AutoHint').classList.add('hidden');
+        }
+
+        renderModalStep();
+      });
+
+      // Global Delegated Clicks
+      document.addEventListener('click', (e) => {
+        if (!samplePopover.contains(e.target) && !sampleBtn.contains(e.target)) {
+          samplePopover.classList.add('hidden');
+          sampleBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        const searchDropdown = document.getElementById('searchDropdown');
+        if (!searchDropdown.contains(e.target) && e.target !== searchInput) {
+          hideSearchDropdown();
+        }
+
+        const filterBtn = e.target.closest('button[data-filter]');
+        if (filterBtn) {
+          state.activeFilter = filterBtn.dataset.filter;
+          const companies = aggregateCompanies(state.rawVotes);
+          renderFilterBar(companies);
+          renderFolderGrid(companies);
+          return;
+        }
+
+        const prefillBtn = e.target.closest('[data-prefill-company]');
+        if (prefillBtn) {
+          e.stopPropagation();
+          openReceiptModal(prefillBtn.dataset.prefillCompany || '');
+          return;
+        }
+
+        const openComp = e.target.closest('[data-open-company]');
+        if (openComp) {
+          openDossier(openComp.dataset.openCompany);
+        }
+      });
+
+      // Retry CSV Fetch
+      document.getElementById('retryFetchBtn').addEventListener('click', loadData);
+
+      // Review Modal
+      const reviewModal = document.getElementById('reviewModal');
+      const closeReview = () => {
+        reviewModal.classList.add('hidden');
+        document.body.style.overflow = '';
+      };
+      document.getElementById('footerReviewBtn').addEventListener('click', () => {
+        reviewModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      });
+      document.getElementById('closeReviewModalBtn').addEventListener('click', closeReview);
+      document.getElementById('doneReviewBtn').addEventListener('click', closeReview);
+      reviewModal.addEventListener('click', (e) => {
+        if (e.target.id === 'reviewModal') closeReview();
+      });
+      document.getElementById('copyReviewEmailBtn').addEventListener('click', () => {
+        const email = document.getElementById('reviewEmailText').textContent.trim();
+        copyTextToClipboard(email, 'Review email copied.');
+      });
+
+      // Keyboard Shortcuts ('/', Escape, ArrowLeft/ArrowRight)
+      document.addEventListener('keydown', (e) => {
+        const modalOpen = !document.getElementById('receiptModal').classList.contains('hidden');
+        const reviewOpen = !reviewModal.classList.contains('hidden');
+        const inInput = document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA';
+
+        if (e.key === '/' && !modalOpen && !reviewOpen && !inInput && state.view === 'home') {
+          e.preventDefault();
+          searchInput.focus();
+          return;
+        }
+
+        if (e.key === 'Escape') {
+          if (modalOpen) closeReceiptModal();
+          else if (reviewOpen) closeReview();
+          else if (!samplePopover.classList.contains('hidden')) samplePopover.classList.add('hidden');
+          else if (state.view !== 'home') goBackToDirectory();
+          return;
+        }
+
+        if (modalOpen || reviewOpen || inInput) return;
+
+        if (state.view === 'dossier' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+          e.preventDefault();
+          const sorted = getSortedCompanies(aggregateCompanies(state.rawVotes));
+          const idx = sorted.findIndex((c) => c.key === state.activeCompanyId);
+          if (idx === -1) return;
+          const nextIdx =
+            e.key === 'ArrowRight'
+              ? (idx + 1) % sorted.length
+              : (idx - 1 + sorted.length) % sorted.length;
+          openDossier(sorted[nextIdx].name);
+        }
+      });
+    }
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', () => {
+      bindEvents();
+      loadData();
+      scheduleFifteenSecPopup();
+    });
+  </script>
+</body>
+</html>
